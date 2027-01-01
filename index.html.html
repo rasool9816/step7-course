@@ -1,0 +1,3010 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="aurora">
+  <title>آکادمی تعاملی SIMATIC STEP 7 | راهنمای جامع دو جلدی</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Aurora Style Tokens */
+      --background: #0c1214;
+      --surface-container-low: #111a1e;
+      --surface-container: #152024;
+      --surface-container-high: #1c2a30;
+
+      --on-surface: #edf3f5;
+      --on-surface-variant: #94a8b0;
+
+      --outline: #38515c;
+      --outline-variant: #213138;
+
+      --primary: #63c7d6;
+      --on-primary: #081214;
+      --primary-container: #163840;
+      --on-primary-container: #c7f0f7;
+      --secondary: #5d7882;
+      --tertiary: #87d69b;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      --data-1: #63c7d6;
+      --data-2: #87d69b;
+      --data-3: #e8b954;
+      --data-4: #f08c70;
+      --data-context: #415861;
+
+      --font-headline: 'Vazirmatn', 'Instrument Sans', sans-serif;
+      --font-body: 'Vazirmatn', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Vazirmatn', monospace;
+
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
+      --heading-tracking: 0;
+      --label-tracking: 0;
+      --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      --amber-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+
+      /* 2. Shared Tokens */
+      --positive: #87d69b;
+      --warning: #e8b954;
+      --focus: #63c7d6;
+
+      /* Dashboard / Explorer Type Scale */
+      --display-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      margin: 0;
+      color: var(--on-surface);
+      letter-spacing: var(--heading-tracking);
+    }
+    .display-title {
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .subhead-title {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .muted-text {
+      color: var(--on-surface-variant);
+    }
+    .mono-ltr {
+      font-family: var(--font-label);
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      letter-spacing: 0;
+    }
+    .code-inline {
+      font-family: var(--font-label);
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--space-xs);
+      padding: 0.08rem 0.42rem;
+      font-size: 0.88em;
+      color: var(--primary);
+    }
+
+    /* Aurora Panels */
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Top Header & Nav */
+    .site-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-lg);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .header-intro {
+      max-width: 68ch;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+
+    /* Search & Inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 240px;
+    }
+    .field-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .text-input, .select-input {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: 0.6rem var(--space-md);
+      min-height: 44px;
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .text-input:hover, .select-input:hover {
+      border-color: var(--primary);
+    }
+    .select-input {
+      padding-left: var(--space-xl);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.55rem var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--outline-variant);
+    }
+    .btn-danger-armed {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* Nav Strip */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* KPI Metrics */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-delta {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    /* Chips / Badges */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 500;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+    }
+    .chip-sage {
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border-color: color-mix(in srgb, var(--tertiary) 35%, transparent);
+    }
+    .chip-cyan {
+      background: var(--cyan-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .chip-amber {
+      background: var(--amber-tint);
+      color: var(--warning);
+      border-color: color-mix(in srgb, var(--warning) 35%, transparent);
+    }
+    .chip-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 35%, transparent);
+    }
+
+    /* Learning Path & Site Map */
+    .path-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(295px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .lesson-card-btn {
+      text-align: right;
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      cursor: pointer;
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .lesson-card-btn:hover {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+    .lesson-card-btn.is-selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .lesson-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Book Index Table */
+    .books-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 0.65rem 0.85rem;
+      text-align: right;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Transparency Banner */
+    .notice-box {
+      border-right: 4px solid var(--warning);
+      background: var(--amber-tint);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Lesson Workspace Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 310px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .lesson-sidebar {
+      position: sticky;
+      top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+    .sidebar-item {
+      width: 100%;
+      text-align: right;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 0.7rem var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .sidebar-item:hover {
+      border-color: var(--primary);
+    }
+    .sidebar-item.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .lesson-detail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .lesson-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .lesson-blocks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .pedagogical-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .pedagogical-box.box-goal { border-right: 3px solid var(--primary); }
+    .pedagogical-box.box-example { border-right: 3px solid var(--tertiary); }
+    .pedagogical-box.box-error { border-right: 3px solid var(--error); }
+    .pedagogical-box.box-summary { border-right: 3px solid var(--warning); }
+
+    .pedagogical-box ul {
+      margin: 0;
+      padding-right: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Code Blocks (LAD / FBD / STL / SCL / Graph) */
+    .code-panel {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .code-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .code-pre {
+      margin: 0;
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.88rem;
+      line-height: 1.65;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      color: var(--on-primary-container);
+      white-space: pre;
+    }
+
+    /* Interactive Lab Area inside Lessons */
+    .lab-panel {
+      background: var(--surface-container-low);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--outline-variant));
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .bit-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+      gap: var(--space-xs);
+      direction: ltr;
+    }
+    .bit-cell {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 0.45rem 0.25rem;
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .bit-cell.is-flag {
+      border-color: var(--warning);
+      background: var(--amber-tint);
+    }
+    .bit-cell.is-active {
+      border-color: var(--primary);
+      background: var(--cyan-tint);
+      color: var(--on-primary-container);
+    }
+    .bit-cell.is-error {
+      border-color: var(--error);
+      background: var(--error-tint);
+      color: var(--error);
+    }
+
+    /* Stepper / Sequencer Diagram */
+    .seq-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .seq-step-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--background);
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .seq-step-btn.is-current {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Quiz Section */
+    .quiz-box {
+      border-top: var(--hairline-strong);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-question {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      text-align: right;
+      min-height: 44px;
+      padding: 0.55rem var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+    .quiz-opt-btn.is-correct {
+      border-color: var(--tertiary);
+      background: var(--sage-tint);
+      color: var(--on-surface);
+    }
+    .quiz-opt-btn.is-wrong {
+      border-color: var(--error);
+      background: var(--error-tint);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      font-size: 0.9rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border-right: 3px solid var(--primary);
+    }
+
+    /* Glossary */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .glossary-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Dual-input container for calculators */
+    .calc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: flex-end;
+    }
+
+    /* Container queries for cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 399px) {
+      .lesson-blocks-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 860px) {
+      .books-split { grid-template-columns: 1fr; }
+      .workspace-grid { grid-template-columns: 1fr; }
+      .lesson-sidebar {
+        position: static;
+        max-height: none;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .panel {
+        padding: var(--space-md);
+      }
+      .header-actions {
+        width: 100%;
+      }
+      .field-group {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-top">
+        <div class="header-intro">
+          <h1 class="display-title">آکادمی تعاملی SIMATIC STEP 7</h1>
+          <p class="muted-text" style="margin:0;">
+            آموزش گام‌به‌گام PLC زیمنس (S7-300 / S7-400) ویژه هنرجویان و تکنسین‌های برق — بازنویسی‌شده بر اساس دو جلد کتاب «راهنمای جامع STEP 7» (تألیف مهندس محمدرضا ماهر و مهندس نوشین سعیدی)
+          </p>
+        </div>
+
+        <div class="header-actions">
+          <div class="field-group">
+            <label class="field-label" for="global-search">جستجو در درس‌ها، دستورات و واژه‌نامه</label>
+            <input id="global-search" class="text-input" type="search" placeholder="مثلاً: OB121، S7-SCL، +D، SFB44، افزونگی..." oninput="handleGlobalSearch(this.value)">
+          </div>
+          <button id="reset-progress-btn" class="btn btn-ghost" type="button" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>بازنشانی پیشرفت</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="section-nav" aria-label="بخش‌های اصلی سایت">
+        <a class="btn is-active" href="#roadmap-section">نقشه مسیر و فهرست فصل‌ها</a>
+        <a class="btn" href="#workspace-section">میز کار درس‌ها و آزمایشگاه</a>
+        <a class="btn" href="#quiz-anchor">آزمون ۵ سؤالی فصل</a>
+        <a class="btn" href="#glossary-section">واژه‌نامه و جستجوی سریع</a>
+      </nav>
+
+      <!-- Search Results Inline Panel -->
+      <div id="search-results-panel" class="panel" style="display:none;" aria-live="polite"></div>
+    </header>
+
+    <!-- KPI Overview -->
+    <section class="kpi-grid" aria-label="خلاصه وضعیت آموزش و منابع">
+      <div class="kpi-card">
+        <span class="kpi-label">پیشرفت درس‌های موجود</span>
+        <span id="kpi-lessons" class="kpi-value">0 / 10</span>
+        <span id="kpi-lessons-sub" class="kpi-delta">بر اساس ماژول‌های استخراج‌شده از جلد ۱ و ۲</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">امتیاز آزمون‌های فصلی</span>
+        <span id="kpi-quiz" class="kpi-value">0 / 50</span>
+        <span id="kpi-quiz-sub" class="kpi-delta">۱۰ آزمون ۵ سؤالی با پاسخ تشریحی</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">پوشش سرفصل‌های منبع</span>
+        <span class="kpi-value">۲ جلد</span>
+        <span class="kpi-delta">جلد ۱ (۴ بخش گزیده) · جلد ۲ (فصول ۱۲ تا ۱۷ + ضمائم)</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">واژه‌نامه و دستورات</span>
+        <span class="kpi-value" id="kpi-glossary-count">0</span>
+        <span class="kpi-delta">اصطلاحات فنی، OBها، SFC/SFB و دستورات S7-Graph</span>
+      </div>
+    </section>
+
+    <!-- Section 1: Site Map, Learning Path & Book Directory -->
+    <section id="roadmap-section" class="panel">
+      <div class="path-controls">
+        <div>
+          <h2 class="section-title">نقشه سایت و مسیر یادگیری (مقدماتی، متوسط، پیشرفته)</h2>
+          <p class="muted-text" style="margin: var(--space-xs) 0 0;">
+            روی هر درس کلیک کنید تا در میز کار پایین باز شود. ترتیب درس‌ها مطابق دو جلد کتاب تنظیم شده است.
+          </p>
+        </div>
+        <div class="filter-row" role="group" aria-label="فیلتر سطح یادگیری">
+          <button class="btn is-active" id="filter-all" type="button" onclick="setLevelFilter('all')">همه سطوح</button>
+          <button class="btn" id="filter-beginner" type="button" onclick="setLevelFilter('beginner')">مقدماتی (جلد ۱)</button>
+          <button class="btn" id="filter-intermediate" type="button" onclick="setLevelFilter('intermediate')">متوسط (جلد ۲: ۱۲ تا ۱۴)</button>
+          <button class="btn" id="filter-advanced" type="button" onclick="setLevelFilter('advanced')">پیشرفته (جلد ۲: ۱۵ تا ۱۷ و ضمائم)</button>
+        </div>
+      </div>
+
+      <div id="learning-path-grid" class="card-grid" style="margin-bottom: var(--space-xl);"></div>
+
+      <!-- Complete Book Chapters Index (Vol 1 & Vol 2) -->
+      <h3 class="subhead-title" style="margin-bottom: var(--space-md);">فهرست فصل‌ها مطابق ترتیب کتاب و وضعیت موجود بودن در منابع آپلودشده</h3>
+      <div class="books-split">
+        <!-- Volume 1 -->
+        <div class="well">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm); flex-wrap:wrap;">
+            <h4 class="subhead-title">جلد اول: مبانی و دستورات پایه</h4>
+            <span class="chip chip-amber">گزیده جزئی (فهرست فصل‌های ۱ تا ۱۱ ناموجود)</span>
+          </div>
+          <p class="muted-text" style="font-size:0.88rem; margin-top:0;">
+            در فایل گزیده جلد ۱، فهرست کامل فصل‌ها و شماره فصل‌های ۱ تا ۱۱ نیامده است؛ تنها محورهای زیر در منبع قابل مشاهده هستند:
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>بخش در گزیده</th>
+                  <th>موضوع اصلی</th>
+                  <th>وضعیت منبع</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>جلد ۱ — بخش الف</td>
+                  <td>ابزارهای مهندسی (<span class="code-inline">S7-SCL</span>، <span class="code-inline">S7-GRAPH</span>، <span class="code-inline">PLCSIM</span>، <span class="code-inline">CFC</span> و…) و <span class="code-inline">PID</span></td>
+                  <td><span class="chip chip-sage">موجود (خلاصه)</span></td>
+                </tr>
+                <tr>
+                  <td>جلد ۱ — بخش ب</td>
+                  <td>ورودی آنالوگ (<span class="code-inline">AI</span>)، رنج <span class="code-inline">Underrange/Underflow</span> و مقایسه بیتی <span class="code-inline">S5</span> و <span class="code-inline">S7</span></td>
+                  <td><span class="chip chip-amber">واحد رنج برش‌خورده</span></td>
+                </tr>
+                <tr>
+                  <td>جلد ۱ — بخش ج</td>
+                  <td>نگاشت بلاک‌های <span class="code-inline">Step 5</span> به <span class="code-inline">Step 7</span> و جدول اولویت <span class="code-inline">OB</span>ها</td>
+                  <td><span class="chip chip-sage">جدول کامل موجود</span></td>
+                </tr>
+                <tr>
+                  <td>جلد ۱ — بخش د</td>
+                  <td>جمع و تفریق <span class="code-inline">Integer / DInt</span> (<span class="code-inline">+</span>, <span class="code-inline">+D</span>, <span class="code-inline">-D</span>) و <span class="code-inline">Status Word</span></td>
+                  <td><span class="chip chip-amber">گرافیک LAD/FBD برش‌خورده</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Volume 2 -->
+        <div class="well">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm); flex-wrap:wrap;">
+            <h4 class="subhead-title">جلد دوم: فهرست کامل رسمی کتاب (مرداد ۱۳۸۵)</h4>
+            <span class="chip chip-sage">فهرست کامل فصول ۱۲ تا ۱۷ و ضمائم موجود</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>فصل (صفحه کتاب)</th>
+                  <th>عنوان در کتاب</th>
+                  <th>بخش‌های موجود در گزیده</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>فصل ۱۲ (ص ۲)</td>
+                  <td>فانکشن‌های استاندارد (<span class="code-inline">SFC/SFB</span> و <span class="code-inline">IEC</span>)</td>
+                  <td><span class="chip chip-sage">مقدمه، RTM، فیلتر خطا و ۳۱xC موجود</span></td>
+                </tr>
+                <tr>
+                  <td>فصل ۱۳ (ص ۱۱۶)</td>
+                  <td>برنامه‌نویسی توسط <span class="code-inline">S7-SCL</span></td>
+                  <td><span class="chip chip-sage">مقدمه، اجرا، ساختار ۵ بلاک و مثال موجود</span></td>
+                </tr>
+                <tr>
+                  <td>فصل ۱۴ (ص ۱۹۴)</td>
+                  <td>برنامه‌نویسی توسط <span class="code-inline">S7-Graph</span></td>
+                  <td><span class="chip chip-sage">بسیار کامل (با جدول کامل ۷-۱۴)</span></td>
+                </tr>
+                <tr>
+                  <td>فصل ۱۵ (ص ۲۶۰)</td>
+                  <td>افزونگی نرم‌افزاری (<span class="code-inline">Software Redundancy</span>)</td>
+                  <td><span class="chip chip-amber">مقدمه، <span class="code-inline">FB101</span> و قواعد تایمر IEC</span></td>
+                </tr>
+                <tr>
+                  <td>فصل ۱۶ (ص ۲۹۸)</td>
+                  <td>افزونگی سخت‌افزاری (<span class="code-inline">S7-400H</span>)</td>
+                  <td><span class="chip chip-sage">مثال Redundant I/O، ۱۰ قانون و MTBF</span></td>
+                </tr>
+                <tr>
+                  <td>فصل ۱۷ (ص ۳۵۶)</td>
+                  <td>سیستم‌های ایمن (<span class="code-inline">Fail Safe / FH</span>)</td>
+                  <td><span class="chip chip-amber">دسترسی رمز و نکات Online/HOLD</span></td>
+                </tr>
+                <tr>
+                  <td>ضمیمه ۷ (ص ۳۹۰)</td>
+                  <td>۱۱ برنامه کاربردی با <span class="code-inline">CPU31x IFM/C</span></td>
+                  <td><span class="chip chip-amber">عنوان ۱۱ برنامه + بخش‌هایی از SFB44 و SFB48</span></td>
+                </tr>
+                <tr>
+                  <td>ضمیمه ۸ (ص ۴۶۲)</td>
+                  <td>نحوه تبدیل برنامه <span class="code-inline">S5</span> به <span class="code-inline">S7</span></td>
+                  <td><span class="chip chip-sage">گام‌های ۲ تا ۱۱ کامل موجود</span></td>
+                </tr>
+                <tr>
+                  <td>ضمیمه ۹ (ص ۴۶۸)</td>
+                  <td>نحوه ایجاد <span class="code-inline">STL Source</span></td>
+                  <td><span class="chip chip-error">تنها عنوان در فهرست موجود است</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strict Grounding & Missing Content Transparency Box -->
+      <div class="notice-box" style="margin-top: var(--space-lg);">
+        <strong>شفافیت محتوا و موارد ناموجود/ناخوانا در گزیده‌های منبع (بدون حدس‌زدن):</strong>
+        <span style="font-size:0.9rem;">
+          ۱) فهرست رسمی و متن کامل فصل‌های ۱ تا ۱۱ جلد اول در گزیده موجود نیست.
+          ۲) در جدول رنج آنالوگ جلد ۱، ستون توضیح واحد فیزیکی (نظیر میلی‌آمپر یا ولت) برش خورده و فقط اعداد <span class="code-inline">4.000</span>، <span class="code-inline">3.9995</span> و <span class="code-inline">1.1852</span> آمده است.
+          ۳) تصاویر شماتیک <span class="code-inline">LAD</span> و <span class="code-inline">FBD</span> دستورات جمع/تفریق در متن OCR نیامده‌اند و فقط کد <span class="code-inline">STL</span> و ورودی/خروجی نمونه (<span class="code-inline">I0.0</span>، <span class="code-inline">Q4.0</span>) ذکر شده است.
+          ۴) در جلد ۲، متن تفصیلی <span class="code-inline">FuzzyControl</span>، جزئیات تمام زیرفصل‌های <span class="code-inline">IEC</span>، فرمول‌های حد بالا/پایین در برنامه ۱۰ (<span class="code-inline">SFB48</span>) و متن ضمیمه ۹ در گزیده‌ها موجود نیستند. در کل این وب‌سایت هیچ موردی از حافظه بیرونی حدس زده نشده است.
+        </span>
+      </div>
+    </section>
+
+    <!-- Section 2: Lesson Workspace & Interactive Labs -->
+    <section id="workspace-section" class="panel card-wrapper">
+      <div class="workspace-grid">
+        <!-- Lesson Sidebar -->
+        <aside class="lesson-sidebar" aria-label="فهرست درس‌ها">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs);">
+            <h2 class="subhead-title">انتخاب درس</h2>
+            <span class="chip chip-cyan" id="sidebar-count-chip">۱۰ درس</span>
+          </div>
+          <div id="lesson-sidebar-list" style="display:flex; flex-direction:column; gap:var(--space-xs);"></div>
+        </aside>
+
+        <!-- Active Lesson Content -->
+        <main id="lesson-content-area" class="lesson-detail" aria-live="polite"></main>
+      </div>
+    </section>
+
+    <!-- Section 3: Glossary & Command Explorer -->
+    <section id="glossary-section" class="panel">
+      <div class="path-controls">
+        <div>
+          <h2 class="section-title">واژه‌نامه تخصصی و مرجع سریع STEP 7</h2>
+          <p class="muted-text" style="margin: var(--space-xs) 0 0;">
+            تمامی اصطلاحات، بلاک‌های سازمان‌دهی (<span class="code-inline">OB</span>) و اختصارات استخراج‌شده از دو جلد کتاب همراه با ارجاع منبع.
+          </p>
+        </div>
+        <div class="header-actions">
+          <div class="field-group">
+            <label class="field-label" for="glossary-search">فیلتر واژه‌نامه</label>
+            <input id="glossary-search" class="text-input" type="search" placeholder="جستجوی واژه فارسی یا انگلیسی..." oninput="renderGlossary()">
+          </div>
+          <div class="field-group" style="min-width:190px;">
+            <label class="field-label" for="glossary-cat">دسته‌بندی</label>
+            <select id="glossary-cat" class="select-input" onchange="renderGlossary()">
+              <option value="all">همه دسته‌ها</option>
+              <option value="بلاک‌ها و OB">بلاک‌ها و OBها</option>
+              <option value="ابزارها و زبان‌ها">ابزارها و زبان‌ها</option>
+              <option value="محاسبات و حافظه">محاسبات، آنالوگ و وضعیت</option>
+              <option value="خطا و عیب‌یابی">خطا، وقفه و عیب‌یابی</option>
+              <option value="افزونگی و ایمنی">افزونگی و ایمنی (H / F / SWR)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="glossary-grid" class="glossary-grid"></div>
+    </section>
+
+    <footer class="muted-text" style="text-align:center; font-size:0.85rem; padding-bottom:var(--space-lg);">
+      منابع: «راهنمای جامع STEP 7» جلد اول و جلد دوم (تألیف مهندس محمدرضا ماهر و مهندس نوشین سعیدی، انتشارات شرکت صابکو). تمامی داده‌ها، جداول و کدها صرفاً از گزیده‌های ارائه‌شده استخراج و بازنویسی شده‌اند.
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // DATA: 10 GROUNDED MODULES FROM VOL 1 & VOL 2 EXCERPTS
+    // All strings use template literals (`...`) per Defensive JS guidelines.
+    // =========================================================================
+    const LESSONS = [
+      {
+        id: `v1_tools`,
+        volume: `جلد ۱`,
+        chapterRef: `جلد ۱ — بخش الف (نرم‌افزارهای مهندسی و Runtime)`,
+        level: `beginner`,
+        levelLabel: `مقدماتی`,
+        sourceStatus: `بخشی موجود در گزیده`,
+        title: `درس ۱: اکوسیستم ابزارهای مهندسی و Runtime در STEP 7`,
+        shortSummary: `آشنایی با ابزارهای برنامه‌نویسی پیشرفته، شبیه‌سازی و کنترل حلقه بسته در محیط SIMATIC STEP 7.`,
+        goal: `شناخت نقش دقیق ابزارهای مهندسی (Engineering Tools) و نرم‌افزارهای اجرایی (Runtime Software) در مجموعه STEP 7 و تشخیص اینکه هر ابزار روی کدام خانواده CPU (S7-300، S7-400 یا C7) قابل استفاده است.`,
+        explanation: [
+          `نرم‌افزار STEP 7 تنها به محیط پایه LAD/FBD/STL محدود نمی‌شود؛ زیمنس مجموعه‌ای از ابزارهای مهندسی تخصصی را برای نیازهای مختلف صنعتی در کنار آن یا در نسخه STEP 7 Professional ارائه کرده است.`,
+          `در بخش ابزارهای برنامه‌نویسی: S7-SCL زبان سطح بالا مطابق استاندارد ST از IEC 1131-3 است و S7-GRAPH زبان گرافیکی کنترل ترتیبی مطابق SFC است. ابزار S7-HiGraph نیز برای مدل‌سازی حالت‌محور و CFC برای اتصال گرافیکی بلاک‌ها (از جمله در سیستم‌های F/H) به کار می‌رود.`,
+          `برای تست و نگهداری پروژه: S7-PLCSIM امکان شبیه‌سازی برنامه روی کامپیوتر بدون سخت‌افزار واقعی PLC را می‌دهد. S7-PDIAG برای عیب‌یابی فرآیند، TeleService برای ارتباط از راه دور (TS) و DOCPRO برای مستندسازی و نقشه‌های سیم‌کشی (Wiring) طراحی شده‌اند.`,
+          `در بخش Runtime Software: بسته Standard PID Control برای اجرای کنترلرهای PID در S7-300 (از CPU31C به بالا)، S7-400 و C7 استفاده می‌شود. بسته FuzzyControl نیز در منابع نام برده شده اما متن توضیح آن در گزیده برش خورده است.`
+        ],
+        industrialExample: `در یک خط تولید مجهز به PLC سری S7-300 (مثلاً CPU315)، قبل از نصب تجهیزات در کارگاه، تکنسین با S7-PLCSIM منطق پروژه را شبیه‌سازی می‌کند، بخش ترتیبی ایستگاه را با S7-GRAPH می‌نویسد، و در صورت نیاز به پشتیبانی از راه دور از طریق TeleService به خط متصل می‌شود.`,
+        codeBlocks: [
+          {
+            lang: `ماتریس سازگاری CPU (مستخرج از جلد ۱)`,
+            code: `S7-SCL       -> S7-300 (CPU314+), S7-400, C7  [STEP 7 Professional]
+S7-GRAPH     -> S7-300 (CPU315+), S7-400, C7  [STEP 7 Professional]
+S7-PDIAG     -> S7-300 (CPU314+), S7-400      [STEP 7 Professional]
+S7-HiGraph   -> S7-300, S7-400, C7
+CFC          -> S7-300, S7-400 (F/H)
+Standard PID -> S7-300 (CPU31C+), S7-400, C7`
+          }
+        ],
+        missingNote: `جزئیات فنی بسته FuzzyControl و شرح کامل پنجره‌های CFC و DOCPRO در گزیده جلد ۱ موجود نیست.`,
+        commonErrors: [
+          `انتخاب ابزار S7-GRAPH یا S7-SCL بدون توجه به حداقل مدل CPU (در گزیده کتاب برای SCL و PDIAG از CPU314 و برای GRAPH از CPU315 ذکر شده است).`,
+          `تلاش برای عیب‌یابی فرآیند بدون نصب بسته Diagnostic مناسب مانند S7-PDIAG یا فراموش کردن شبیه‌سازی با S7-PLCSIM پیش از راه‌اندازی واقعی.`
+        ],
+        summary: [
+          `ابزارهای مهندسی STEP 7 به دو دسته برنامه‌نویسی/طراحی (SCL, GRAPH, HiGraph, CFC, PLCSIM, PDIAG, TeleService, DOCPRO) و نرم‌افزارهای اجرایی (Standard PID, FuzzyControl) تقسیم می‌شوند.`,
+          `بسته‌های S7-SCL، S7-GRAPH، S7-PLCSIM و S7-PDIAG در نسخه STEP 7 Professional یکپارچه شده‌اند.`
+        ],
+        labType: `none`,
+        quiz: [
+          {
+            q: `کدام ابزار در STEP 7 برای شبیه‌سازی برنامه PLC بدون نیاز به سخت‌افزار واقعی استفاده می‌شود؟`,
+            options: [`S7-PLCSIM`, `DOCPRO`, `S7-PDIAG`, `TeleService`],
+            answer: 0,
+            explain: `طبق جلد ۱ (بخش الف)، S7-PLCSIM ابزار شبیه‌سازی PLC در مجموعه STEP 7 Professional است.`
+          },
+          {
+            q: `زبان S7-SCL معادل کدام زبان استاندارد IEC 1131-3 است؟`,
+            options: [`SFC`, `ST (Structured Text)`, `IL`, `LD`],
+            answer: 1,
+            explain: `طبق جلد ۱ (بخش الف) و جلد ۲ (فصل ۱۳)، S7-SCL معادل زبان ST است و S7-GRAPH معادل SFC است.`
+          },
+          {
+            q: `حداقل CPU ذکرشده در گزیده جلد ۱ برای اجرای S7-GRAPH در سری S7-300 کدام است؟`,
+            options: [`CPU312`, `CPU31C`, `CPU314`, `CPU315`],
+            answer: 3,
+            explain: `در گزیده جلد ۱ برای S7-GRAPH حداقل CPU315 و برای S7-SCL و S7-PDIAG حداقل CPU314 ذکر شده است.`
+          },
+          {
+            q: `ابزار DOCPRO چه کاربردی در پروژه اتوماسیون دارد؟`,
+            options: [`کنترل حلقه PID`, `ارتباط تلفنی/راه دور`, `مستندسازی و نقشه‌های Wiring`, `شبیه‌سازی وقفه سخت‌افزاری`],
+            answer: 2,
+            explain: `طبق جلد ۱ (بخش الف)، DOCPRO برای مستندسازی و نقشه‌های سیم‌کشی (Wiring) به کار می‌رود.`
+          },
+          {
+            q: `کدام بسته برای ارتباط و سرویس از راه دور PLC به کار می‌رود؟`,
+            options: [`CFC`, `TeleService`, `S7-HiGraph`, `Standard PID Control`],
+            answer: 1,
+            explain: `در جلد ۱، TeleService به عنوان ابزار Remote (ارتباط از راه دور از طریق TS) معرفی شده است.`
+          }
+        ]
+      },
+      {
+        id: `v1_analog`,
+        volume: `جلد ۱`,
+        chapterRef: `جلد ۱ — بخش ب (ورودی آنالوگ AI و مقایسه S5 با S7)`,
+        level: `beginner`,
+        levelLabel: `مقدماتی`,
+        sourceStatus: `بخشی از جدول رنج برش‌خورده`,
+        title: `درس ۲: ساختار بیتی ورودی‌های آنالوگ (AI) و تفاوت S5 و S7`,
+        shortSummary: `درک نمایش ۱۶ بیتی مقادیر آنالوگ، تشخیص Underrange و Underflow، و تفاوت بیت‌های خطا در S5 و S7.`,
+        goal: `یادگیری نحوه قرارگیری بیت علامت و بیت‌های ارزش عددی در کلمه ۱۶ بیتی آنالوگ در S7 در مقایسه با S5 و تشخیص کدهای هگزادسیمال Underrange و Underflow.`,
+        explanation: [
+          `ماژول‌های ورودی آنالوگ (AI) سیگنال پیوسته سنسورها را به یک کلمه ۱۶ بیتی (بیت ۰ تا ۱۵) تبدیل می‌کنند. در سیستم قدیمی S5 و سیستم جدید S7 نحوه استفاده از این ۱۶ بیت تفاوت بنیادین دارد.`,
+          `در STEP 7، بیت ۱۵ تنها نشانگر علامت (VZ) است و تمام ۱۴ بیت بعدی (بیت ۱۴ تا ۰، از 2^14 تا 2^0) برای دقت عدد به کار می‌روند. اما در S5، بیت ۱۵ علامت (PS) است، بیت‌های ۱۴ تا ۳ ارزش عددی (2^11 تا 2^0) را می‌سازند و ۳ بیت انتهایی به پرچم‌های وضعیت اختصاص دارند: بیت ۲ برای اعتبار (A)، بیت ۱ برای خطا/قطع سیم (E) و بیت ۰ برای سرریز (O).`,
+          `همچنین در کارت‌های S5 تنظیم بازه اندازه‌گیری با دیپ‌سوئیچ (Dip Switch) سخت‌افزاری انجام می‌شد، در حالی که در S7 این تنظیمات از طریق نرم‌افزار پیکربندی می‌شوند.`,
+          `در جدول بازه‌های کاهشی آنالوگ S7، مقدار صفر با 0 H نمایش داده می‌شود؛ در محدوده Underrange عدد منفی از -1 (FFFFH) تا -4864 (ED00H) تغییر می‌کند و کمتر از آن وارد حالت Underflow با کد ثابت -32768 (8000 Hex) می‌شود.`
+        ],
+        industrialExample: `یک تکنسین هنگام تعویض کارت آنالوگ قدیمی S5 با S7 مشاهده می‌کند که مقدار ورودی خوانده‌شده با مقدار واقعی هم‌خوانی ندارد؛ علت آن شیفت ۳ بیتی در S5 است که بیت‌های A، E و O را جایگزین سه بیت کم‌ارزش می‌کرد، در حالی که در S7 رزولوشن از بیت ۰ آغاز می‌شود. هنگام قطعی سیگنال نیز کد 8000H (-32768) نشانه Underflow است.`,
+        codeBlocks: [
+          {
+            lang: `مقایسه چیدمان ۱۶ بیتی S7 و S5 (جلد ۱)`,
+            code: `Bit:  15   14   13  ...   3    2    1    0
+S7 :  VZ  2^14 2^13 ...  2^3  2^2  2^1  2^0   (رزولوشن کامل علامت‌دار)
+S5 :  PS  2^11 2^10 ...  2^0   A    E    O    (A=Activity, E=Wire Break, O=Overflow)`
+          }
+        ],
+        missingNote: `در جدول اعداد (4.000، 3.9995، 1.1852) در گزیده جلد ۱، ستون عنوان واحد فیزیکی سنسور (مثلاً mA یا V) برش خورده است؛ بنابراین تنها مقادیر عددی و کدهای هگز عیناً آورده شده‌اند.`,
+        commonErrors: [
+          `نادیده گرفتن کد 8000H (-32768) به عنوان یک عدد عادی در محاسبات برنامه به جای تشخیص خطای Underflow.`,
+          `استفاده مستقیم از منطق ماسک کردن ۳ بیت انتهایی S5 روی کارت‌های S7 که باعث از دست رفتن دقت می‌شود.`
+        ],
+        summary: [
+          `در S7 بیت ۱۵ علامت (VZ) و بیت‌های ۱۴..۰ ارزش عددی هستند؛ در S5 بیت‌های ۲، ۱ و ۰ به ترتیب برای A (اعتبار)، E (قطع سیم) و O (سرریز) مصرف می‌شوند.`,
+          `محدوده Underrange در جدول گزیده از -1 (FFFFH) تا -4864 (ED00H) و Underflow برابر با -32768 (8000H) است.`
+        ],
+        labType: `analog_bits`,
+        quiz: [
+          {
+            q: `در ساختار ۱۶ بیتی ورودی آنالوگ S5، بیت شماره ۱ (E) چه وضعیتی را گزارش می‌کند؟`,
+            options: [`علامت عدد (PS)`, `سرریز (Overflow)`, `خطا و قطع سیم (Wire Break)`, `اعتبار داده (Activity)`],
+            answer: 2,
+            explain: `طبق جدول مقایسه S5 و S7 در جلد ۱، بیت ۰ برای Overflow (O)، بیت ۱ برای Error/Wire Break (E) و بیت ۲ برای Activity Bit (A) است.`
+          },
+          {
+            q: `کد هگزادسیمال 8000H (معادل -32768) در جدول آنالوگ S7 نشان‌دهنده چیست؟`,
+            options: [`مقدار نامی کامل`, `ابتدای Underrange`, `وضعیت Underflow`, `صفر دقیق`],
+            answer: 2,
+            explain: `طبق جلد ۱، مقدار -32768 با کد 8000 Hex نشانه ورود سیگنال به ناحیه Underflow است.`
+          },
+          {
+            q: `بیت ۱۵ در کلمه آنالوگ S7 چه نقشی دارد؟`,
+            options: [`بیت علامت (VZ)`, `بیت سرریز (O)`, `بیت قطع سیم (E)`, `با ارزش‌ترین بیت عددی 2^15`],
+            answer: 0,
+            explain: `در جدول جلد ۱، بیت ۱۵ در S7 با عنوان VZ (بیت علامت) مشخص شده است.`
+          },
+          {
+            q: `انتهای محدوده Underrange در جدول گزیده جلد ۱ با چه عدد و کد هگزی مشخص شده است؟`,
+            options: [`-1 و FFFFH`, `-4864 و ED00H`, `-32768 و 8000H`, `0 و 0H`],
+            answer: 1,
+            explain: `در جدول گزیده جلد ۱، ابتدای Underrange برابر با -1 (FFFFH) و انتهای آن -4864 (ED00H) است.`
+          },
+          {
+            q: `تنظیم رنج کارت‌های آنالوگ در S5 و S7 چگونه انجام می‌شود؟`,
+            options: [`در هر دو با دیپ‌سوئیچ است`, `در S5 با دیپ‌سوئیچ و در S7 نرم‌افزاری`, `در هر دو بدون تنظیم است`, `در S7 فقط با تغییر سیم‌کشی است`],
+            answer: 1,
+            explain: `طبق متن جلد ۱، تنظیم رنج در S5 با Dip Switch انجام می‌شد ولی در S7 از طریق نرم‌افزار صورت می‌گیرد.`
+          }
+        ]
+      },
+      {
+        id: `v1_ob`,
+        volume: `جلد ۱`,
+        chapterRef: `جلد ۱ — بخش ج (ساختار بلاک‌ها و جدول کامل OBها)`,
+        level: `beginner`,
+        levelLabel: `مقدماتی`,
+        sourceStatus: `جدول کامل موجود در گزیده`,
+        title: `درس ۳: بلاک‌های سازمان‌دهی (OB) و نگاشت STEP 5 به STEP 7`,
+        shortSummary: `شناخت پل ارتباطی بین سیستم‌عامل PLC و برنامه کاربر، اولویت اجرای OBها و تبدیل بلاک‌های S5 به S7.`,
+        goal: `تشخیص وظیفه هر دسته از Organization Blockها (از OB1 تا OB122)، درک سلسله‌مراتب اولویت‌ها و یادگیری نگاشت بلاک‌های Step 5 به Step 7 طبق استاندارد IEC 1131.`,
+        explanation: [
+          `در PLC زیمنس، OB (Organization Block) رابط مستقیم بین سیستم‌عامل CPU و برنامه کاربر است. هرگاه رویدادی در سخت‌افزار، زمان‌سنج یا اجرای برنامه رخ دهد، سیستم‌عامل بر اساس اولویت (Priority)، OB متناظر را فراخوانی می‌کند.`,
+          `مهم‌ترین و پایه ترین بلاک، OB1 با اولویت ۱ است که چرخه اسکن اصلی برنامه (Main Program Scan) را اجرا می‌کند. سایر OBها دارای اولویت بالاتری هستند تا در لحظه نیاز بتوانند OB1 را متوقف کرده و عملیات اضطراری، زمانی یا خطا را مدیریت کنند.`,
+          `در مقایسه با نسل قدیمی Step 5: بلاک‌های OB و DB با همان نام OB و DB به Step 7 منتقل می‌شوند؛ اما طبق نگاشت ذکرشده در بخش ج جلد ۱ (و ضمیمه ۸)، بلاک‌های Program Block (PB)، Sequence Block (SB) و در جدول نگاشت بخش ج همچنین FB از Step 5 به FC در Step 7 نگاشت می‌شوند.`
+        ],
+        industrialExample: `اگر در خط تولید یک ماژول ورودی دچار خطای دسترسی آدرس شود، سیستم‌عامل بلافاصله OB122 را صدا می‌زند. اگر تکنسین فراموش کرده باشد OB122 را روی CPU دانلود کند، در صورت نبود فیلتر، PLC وارد حالت STOP شده و کل خط متوقف می‌شود.`,
+        codeBlocks: [
+          {
+            lang: `نگاشت Step 5 به Step 7 (جلد ۱ - بخش ج)`,
+            code: `Step 5 OB             -> Step 7 OB
+Step 5 DB             -> Step 7 DB
+Step 5 FB             -> Step 7 FC
+Step 5 PB (Program)   -> Step 7 FC
+Step 5 SB (Sequence)  -> Step 7 FC`
+          }
+        ],
+        missingNote: `در جدول اولویت OBها در جلد ۱، شماره اولویت OB121 و OB122 خالی/ذکرنشده باقی مانده است.`,
+        commonErrors: [
+          `پاک کردن یا دانلود نکردن OBهای خطای غیرهمگام (OB80..OB87) یا سنکرون (OB121, OB122) و توقف ناگهانی CPU هنگام بروز اولین خطا.`,
+          `اشتباه گرفتن اولویت اجرای OBها و تصور اینکه عدد بزرگ‌تر به معنای اجرای همیشگی با اولویت پایین‌تر است (مثلاً OB35 اولویت ۷ تا ۱۵ دارد و OB1 اولویت ۱).`
+        ],
+        summary: [
+          `OB1 برنامه اصلی اسکن است (اولویت ۱)؛ OB10..17 برای ساعت روز، OB20..23 تأخیری، OB30..38 چرخه‌ای، OB40..47 سخت‌افزاری، OB70/72 افزونگی، OB80..87 خطاهای غیرهمگام، OB100..102 راه‌اندازی و OB121/122 خطاهای سنکرون هستند.`
+        ],
+        labType: `ob_lookup`,
+        quiz: [
+          {
+            q: `کدام بلاک سازمان‌دهی برای اجرای چرخه‌ای منظم (Cyclic Interrupt) به کار می‌رود؟`,
+            options: [`OB1`, `OB10 تا OB17`, `OB30 تا OB38`, `OB100 تا OB102`],
+            answer: 2,
+            explain: `طبق جدول OBها در جلد ۱، OB30 تا OB38 برای وقفه‌های چرخه‌ای (Cyclic interrupts) با اولویت ۷ تا ۱۵ است.`
+          },
+          {
+            q: `وقفه‌های راه‌اندازی (Startup) مربوط به کدام محدوده OB هستند؟`,
+            options: [`OB40 تا OB47`, `OB60`, `OB90`, `OB100 تا OB102`],
+            answer: 3,
+            explain: `طبق جدول جلد ۱، OB100 تا OB102 (اولویت ۲۷) مربوط به Startup است.`
+          },
+          {
+            q: `در تبدیل ساختار Step 5 به Step 7، بلاک‌های PB (Program Block) و SB (Sequence Block) به چه نوع بلاکی تبدیل می‌شوند؟`,
+            options: [`OB`, `DB`, `FC`, `SFB`],
+            answer: 2,
+            explain: `هم در بخش ج جلد ۱ و هم در ضمیمه ۸ جلد ۲ تصریح شده است که PB و SB در Step 7 به FC تبدیل می‌شوند.`
+          },
+          {
+            q: `خطاهای سنکرون (Synchronous errors) باعث فراخوانی کدام OBها می‌شوند؟`,
+            options: [`OB70 و OB72`, `OB80 و OB82`, `OB121 و OB122`, `OB20 تا OB23`],
+            answer: 2,
+            explain: `طبق جلد ۱ و بخش ۲-۶-۱۲ جلد ۲، OB121 (خطای برنامه‌نویسی) و OB122 (خطای دسترسی به آدرس) مربوط به خطاهای سنکرون هستند.`
+          },
+          {
+            q: `OB70 و OB72 برای مدیریت چه نوع خطاهایی کاربرد دارند؟`,
+            options: [`خطاهای افزونگی (Redundancy errors)`, `وقفه‌های سخت‌افزاری`, `چرخه پس‌زمینه (Background)`, `وقفه‌های ساعت روز`],
+            answer: 0,
+            explain: `طبق جدول OBها در جلد ۱ و قوانین S7-400H در فصل ۱۶ جلد ۲، OB70 و OB72 مربوط به Redundancy errors هستند.`
+          }
+        ]
+      },
+      {
+        id: `v1_math`,
+        volume: `جلد ۱`,
+        chapterRef: `جلد ۱ — بخش د (دستورات محاسباتی و Status Word)`,
+        level: `beginner`,
+        levelLabel: `مقدماتی`,
+        sourceStatus: `STL کامل؛ گرافیک LAD/FBD برش‌خورده`,
+        title: `درس ۴: دستورات محاسباتی Integer / Double Integer و Status Word`,
+        shortSummary: `کار با آکومولاتورهای ACCU1 و ACCU2 در دستورات +، +D و -D و بررسی تغییر بیت‌های Status Word.`,
+        goal: `درک نحوه اجرای دستورات جمع ثابت (+)، جمع ۳۲ بیتی (+D) و تفریق ۳۲ بیتی (-D) در حافظه‌های MW و MD و رصد بیت‌های وضعیت CC1، CC0، OV و OS.`,
+        explanation: [
+          `در زبان STL برای انجام محاسبات، داده‌ها ابتدا وارد ثبات‌های داخلی CPU به نام ACCU1 و ACCU2 می‌شوند. دستور + مقدار یک عدد ثابت (۱۶ یا ۳۲ بیتی) را با ACCU1-L (یا ACCU1) جمع می‌زند.`,
+          `محدوده اعداد صحیح ۱۶ بیتی (INT) از -32768 تا +32767 و محدوده اعداد صحیح دوگانه ۳۲ بیتی (DINT) از -2,147,483,648 تا +2,147,483,647 است.`,
+          `در دستور +D محتوای ACCU1 و ACCU2 به صورت ۳۲ بیتی با هم جمع شده و نتیجه در ACCU1 قرار می‌گیرد. در دستور -D مقدار ACCU1 از ACCU2 کم شده و حاصل در ACCU1 ذخیره می‌شود (توجه به ترتیب بارگذاری بسیار مهم است).`,
+          `پس از هر عمل حسابی، CPU وضعیت نتیجه را در رجیستر Status Word ثبت می‌کند. در دستورات + و +D چهار بیت وضعیت CC1، CC0، OV (سرریز لحظه‌ای) و OS (سرریز ثبت‌شده/Latch) مقداردهی می‌شوند و بیت‌های BR، OR، STA، RLO و /FC بدون تغییر می‌مانند.`
+        ],
+        industrialExample: `در شمارش تعداد بطری‌ها یا متراژ کابل روی یک ماشین پیچش که عدد از ۳۲٬۷۶۷ بیشتر می‌شود، تکنسین به جای کلمه ۱۶ بیتی (MW) از دوکلمه ۳۲ بیتی (MD0 و MD4) و دستور +D استفاده می‌کند تا نتیجه در MD10 بدون خطای سرریز ذخیره شود.`,
+        codeBlocks: [
+          {
+            lang: `STL — جمع ثابت ۱۶ بیتی (جلد ۱)`,
+            code: `L  MW0        // بارگذاری محتوای MW0 در ACCU1
++  2589       // جمع عدد ثابت 2589 با ACCU1-L
+T  MW10       // انتقال نتیجه به MW10`
+          },
+          {
+            lang: `STL — جمع ۳۲ بیتی Double Integer (جلد ۱)`,
+            code: `L  MD0        // مقدار اول در ACCU1
+L  MD4        // مقدار اول به ACCU2 می‌رود، MD4 در ACCU1
++D            // ACCU1 := ACCU2 + ACCU1
+T  MD10       // انتقال حاصل جمع ۳۲ بیتی به MD10`
+          }
+        ],
+        missingNote: `در گزیده منبع، شکل گرافیکی دقیق بلاک‌های LAD و FBD رسم نشده و فقط عناوین شبکه و شرط I0.0=1 و خروجی Q4.0 ذکر شده است.`,
+        commonErrors: [
+          `استفاده از جمع ۱۶ بیتی وقتی حاصل از +32767 عبور می‌کند که منجر به سرریز (OV=1 و OS=1) و نتیجه منفی کاذب می‌شود.`,
+          `جابه‌جا گذاشتن ترتیب L MD0 و L MD4 در دستور تفریق -D (چون ACCU1 از ACCU2 کم می‌شود، یعنی مقدار اول منهای مقدار دوم).`,
+          `همپوشانی آدرس‌های حافظه؛ مثلاً اگر MD0 استفاده شود، بایت‌های MB0 تا MB3 اشغال می‌شوند و نباید همزمان MW0 یا MW2 را به کار برد.`
+        ],
+        summary: [
+          `دستور + عدد ثابت را با ACCU1 جمع می‌کند؛ +D و -D روی اعداد ۳۲ بیتی در ACCU1 و ACCU2 عمل می‌کنند.`,
+          `هر سه عمل وضعیت خود را از طریق بیت‌های CC1, CC0, OV, OS در Status Word گزارش می‌دهند.`
+        ],
+        labType: `alu_status`,
+        quiz: [
+          {
+            q: `در اجرای کد L MD0 / L MD4 / -D، کدام عبارت محاسبه می‌شود؟`,
+            options: [`MD4 - MD0`, `MD0 - MD4`, `MD0 + MD4`, `تنها علامت عدد معکوس می‌شود`],
+            answer: 1,
+            explain: `طبق جلد ۱، دستور -D محتوای ACCU1 (مقدار دوم یعنی MD4) را از ACCU2 (مقدار اول یعنی MD0) کم می‌کند.`
+          },
+          {
+            q: `محدوده مجاز اعداد صحیح ۱۶ بیتی (Integer) در STEP 7 چیست؟`,
+            options: [`0 تا 65535`, `-32768 تا +32767`, `-4864 تا +4000`, `-2,147,483,648 تا +2,147,483,647`],
+            answer: 1,
+            explain: `طبق جدول دستورات در جلد ۱، بازه ۱۶ بیتی -32768 تا +32767 و بازه ۳۲ بیتی -2,147,483,648 تا +2,147,483,647 است.`
+          },
+          {
+            q: `کدام بیت‌های Status Word توسط دستور +D تغییر داده می‌شوند (Writes: x)؟`,
+            options: [`BR, OR, STA, RLO`, `CC1, CC0, OV, OS`, `فقط RLO و /FC`, `همه ۹ بیت تغییر می‌کنند`],
+            answer: 1,
+            explain: `در جدول Status Word جلد ۱ برای دستورات + و +D تنها چهار بیت CC1, CC0, OV, OS دارای علامت x هستند.`
+          },
+          {
+            q: `در مثال جمع ثابت کتاب (L MW0 / + 2589 / T MW10) اگر MW0 برابر 31000 باشد، چه اتفاقی می‌افتد؟`,
+            options: [`نتیجه دقیق 33589 ذخیره می‌شود`, `سرریز رخ داده و بیت‌های OV و OS یک می‌شوند`, `PLC فوراً خاموش می‌شود`, `حاصل صفر می‌شود`],
+            answer: 1,
+            explain: `چون 31000 + 2589 = 33589 از سقف +32767 فراتر می‌رود، در جمع ۱۶ بیتی Overflow رخ می‌دهد.`
+          },
+          {
+            q: `نتیجه دستور +D پس از اجرا در کجا قرار می‌گیرد؟`,
+            options: [`ACCU2`, `Status Word`, `ACCU1`, `OB1`],
+            answer: 2,
+            explain: `طبق جلد ۱، حاصل جمع +D در ACCU1 قرار می‌گیرد و سپس با دستور T به مقصد منتقل می‌شود.`
+          }
+        ]
+      },
+      {
+        id: `v2_ch12`,
+        volume: `جلد ۲`,
+        chapterRef: `جلد ۲ — فصل ۱۲ (فانکشن‌های استاندارد: ص ۲ تا ۱۱۴)`,
+        level: `intermediate`,
+        levelLabel: `متوسط`,
+        sourceStatus: `بخش‌های کلیدی موجود`,
+        title: `فصل ۱۲: فانکشن‌های سیستم (SFC/SFB)، مدیریت خطا و زمان‌سنج RTM`,
+        shortSummary: `آشنایی با کتابخانه استاندارد، خروجی Ret_Val، ثبت ساعات کارکرد با SFC2، فیلتر خطا با SFC36 و توابع CPUهای Compact.`,
+        goal: `تسلط بر مفهوم System Function و IEC Function در کتابخانه Standard Library، کار با Run Time Meter (SFC2)، پیشگیری از توقف CPU در خطاهای سنکرون با SFC36 و شناخت مقدماتی SFB29/SFB44.`,
+        explanation: [
+          `در پوشه Standard Library نرم‌افزار STEP 7 خانواده‌های متعددی وجود دارد که کتاب در فصل ۱۲ به طور مفصل به دو خانواده پرکاربرد System Function Blocks (SFC/SFB) و IEC Function Blocks می‌پردازد (خانواده TI-S7 برای PLCهای سری 505 بوده و خارج از بحث کتاب است).`,
+          `تمامی فانکشن‌های سیستم یک خروجی مشترک به نام Ret_Val (Return Value) دارند که کد وضعیت اجرا یا نوع خطا را برمی‌گرداند.`,
+          `فانکشن SFC2 (SET_RTM) یک زمان‌سنج داخلی داخل CPU را تنظیم می‌کند تا مجموع ساعات کارکرد یک تجهیز (مثلاً الکتروموتوری که مرتباً روشن و خاموش می‌شود) برای برنامه‌ریزی نگهداری و تعمیرات (نت) ثبت شود. در هر CPU حداکثر ۸ عدد RTM (شماره ۰ تا ۷) با ساختار ۱۶ بیتی وجود دارد که تا ۳۲٬۷۶۷ ساعت را ذخیره می‌کنند.`,
+          `فانکشن SFC36 (MSK_FLT) خطاهای سنکرون دسته اول (خطای برنامه‌نویسی -> OB121) و دسته دوم (خطای دسترسی به آدرس -> OB122) را با یک کردن بیت متناظر در یک الگوی ۳۲ بیتی فیلتر می‌کند. در این حالت حتی بدون وجود OB12x، CPU متوقف نمی‌شود و خطا در Diagnostic Buffer ثبت می‌گردد.`
+        ],
+        industrialExample: `در یک کارخانه، برای ۸ پمپ یا کمپرسور بحرانی خط تولید، زمان‌سنج‌های RTM شماره 0 تا 7 با SFC2 اختصاص داده می‌شوند تا پس از رسیدن به ساعت مشخص سرویس دوره‌ای، تیم نگهداری مطلع شود. برای تجهیزات فرعی که تعدادشان بیش از ۸ عدد است، طبق توصیه کتاب از تایمرهای برنامه‌نویسی معمولی استفاده می‌شود.`,
+        codeBlocks: [
+          {
+            lang: `STL — سنجش زمان اجرا با SFC64 (مثال فصل ۱۲ جلد ۲)`,
+            code: `Network 1:
+  CALL SFC64
+  RET_VAL := MD4     // ثبت زمان شروع
+
+Network 2:
+  Ali: L 30000
+       T MW0
+       L ID 0
+       SIN
+       T QD 0
+       L MW0
+       LOOP Ali
+
+Network 3 & 4:
+  CALL SFC64
+  RET_VAL := MD8     // ثبت زمان پایان
+  L MD8
+  L MD4
+  -D
+  T MD12             // اختلاف زمان اجرا در MD12`
+          }
+        ],
+        missingNote: `جزئیات تمام ۶۰+ بلاک فهرست فصل ۱۲ (مانند کل زیرمجموعه‌های Bit Logic، Clock، DB_FUNCT و زیربخش‌های IEC String/Float/Date) در گزیده نیامده و تنها بخش‌های SFC2، SFC64، SFC36، SFB29 و SFB44 در متن موجود است.`,
+        commonErrors: [
+          `فیلتر کردن خطاهای سنکرون با SFC36 بدون طراحی هشدار برای اپراتور (خطای فیلترشده فقط در حالت Online و در Diagnostic Buffer دیده می‌شود؛ بهترین روش استفاده از OB12x و نمایش کد خطا به اپراتور است).`,
+          `تلاش برای تعریف بیش از ۸ عدد RTM با SFC2 (محدودیت سخت‌افزاری CPU حداکثر ۸ دستگاه ۰ تا ۷ و حداکثر ۳۲٬۷۶۷ ساعت است).`,
+          `فراموش کردن تنظیم نوع لبه پالس (بالارونده/پایین‌رونده) در HW Config -> Integrated Function هنگام کار با SFB29 روی ورودی I124.6.`
+        ],
+        summary: [
+          `خروجی Ret_Val در همه SFCها صحت اجرا یا کد خطا را اعلام می‌کند.`,
+          `SFC2 تا ۸ زمان‌سنج ۱۶ بیتی (تا ۳۲٬۷۶۷ ساعت) برای ثبت کارکرد تجهیزات حساس فراهم می‌کند و SFC36 خطاهای OB121/OB122 را بدون توقف CPU در بافر ثبت می‌نماید.`
+        ],
+        labType: `rtm_sim`,
+        quiz: [
+          {
+            q: `حداکثر چند Run Time Meter (RTM) می‌توان با SFC2 در CPU استفاده کرد و سقف ثبت هر کدام چند ساعت است؟`,
+            options: [`۴ عدد تا ۶۵٬۵۳۵ ساعت`, `۸ عدد (۰ تا ۷) تا ۳۲٬۷۶۷ ساعت`, `۱۶ عدد تا ۱۰٬۰۰۰ ساعت`, `نامحدود`],
+            answer: 1,
+            explain: `طبق فصل ۱۲ جلد ۲، ماکزیمم ۸ RTM شانزده‌بیتی (شماره ۰ تا ۷) با سقف ۳۲٬۷۶۷ ساعت وجود دارد.`
+          },
+          {
+            q: `خروجی مشترک تمامی System Functionها برای بررسی اجرای صحیح یا کد خطا چه نام دارد؟`,
+            options: [`STATUS_WORD`, `ACK_EF`, `Ret_Val`, `EXT_INFO`],
+            answer: 2,
+            explain: `طبق مقدمه بخش ۲-۱۲ جلد ۲، همه فانکشن‌های سیستم دارای خروجی Ret_Val (Return Value) هستند.`
+          },
+          {
+            q: `عملکرد SFC36 (MSK_FLT) چیست؟`,
+            options: [`تنظیم ساعت داخلی CPU`, `فیلتر کردن خطاهای سنکرون (OB121/OB122) و جلوگیری از توقف CPU`, `خواندن پالس انکودر`, `تبدیل برنامه S5 به S7`],
+            answer: 1,
+            explain: `طبق بخش ۶-۲-۱۲ جلد ۲، SFC36 خطاهای سنکرون را فیلتر کرده و از فراخوانی OB12x و توقف CPU جلوگیری می‌کند (خطا در بافر ثبت می‌شود).`
+          },
+          {
+            q: `در SFB29 (شمارش پالس در CPU312IFM)، پالس‌ها از چه طریقی وارد شمارنده می‌شوند؟`,
+            options: [`از طریق ورودی نرم‌افزاری داخل بلاک`, `مستقیماً از سخت‌افزار (مثلاً I124.6)`, `فقط از طریق شبکه پروفیباس`, `توسط OB35`],
+            answer: 1,
+            explain: `طبق متن فصل ۱۲، SFB29 هیچ ورودی نرم‌افزاری برای پالس ندارد و پالس‌ها مستقیماً از سخت‌افزار دریافت می‌شوند.`
+          },
+          {
+            q: `توصیه کتاب هنگام مدیریت خطاهای سنکرون به جای صرفاً فیلتر کردن خاموش چیست؟`,
+            options: [`خاموش کردن کل تابلو برق`, `برنامه‌نویسی OB12x و آگاه‌سازی اپراتور با کد خطا`, `استفاده از SFC2`, `پاک کردن Diagnostic Buffer`],
+            answer: 1,
+            explain: `کتاب تاکید می‌کند پیام بافر Diagnostic فقط در حالت Online دیده می‌شود و بهترین روش برنامه‌نویسی OB12x و اطلاع‌رسانی به اپراتور است.`
+          }
+        ]
+      },
+      {
+        id: `v2_ch13`,
+        volume: `جلد ۲`,
+        chapterRef: `جلد ۲ — فصل ۱۳ (برنامه‌نویسی با S7-SCL: ص ۱۱۶ تا ۱۹۰)`,
+        level: `intermediate`,
+        levelLabel: `متوسط`,
+        sourceStatus: `ساختار، نحو بلاک‌ها و مثال‌ها موجود`,
+        title: `فصل ۱۳: برنامه‌نویسی ساختاریافته سطح بالا با S7-SCL`,
+        shortSummary: `آشنایی با زبان شبه‌پاسکال SCL، نحوه ایجاد فایل Source، ساختار ۵ نوع بلاک و تعریف متغیرها و آرایه‌ها.`,
+        goal: `یادگیری کاربرد S7-SCL در منطق‌های پیچیده و محاسبات ریاضی، شناخت ساختار دستوری تعریف FB/FC/OB/DB/UDT و نحوه مقداردهی متغیرها و فراخوانی زیربرنامه‌ها.`,
+        explanation: [
+          `S7-SCL (Structured Control Language) پیاده‌سازی زبان ST (Structured Text) از استاندارد IEC 1131-3 در STEP 7 است. نحو دستورات آن بسیار به زبان پاسکال شباهت دارد و برای محاسبات سنگین ریاضی، پردازش آرایه‌ها و منطق‌های پیچیده بسیار کارآمدتر از LAD است.`,
+          `برنامه SCL در قالب فایل Source نوشته می‌شود؛ می‌توان همه بلاک‌ها را در یک فایل Source قرار داد یا برای هر بلاک فایل مجزا ساخت. اجرای آن هم از منوی ویندوز (Start > Simatic > STEP 7) و هم با کلیک راست روی پوشه Source در پروژه و انتخاب SCL Source امکان‌پذیر است.`,
+          `در S7-SCL دسترسی کامل به تمام آدرس‌های حافظه CPU (مانند M, MB, MW, MD, Q, QW, PQW, I, IW, PIW) و همه بلاک‌ها (DBx, FBx, FCx, OBx, SDBx, SFCx, SFBx, Tx, UDTx, Cx) وجود دارد.`,
+          `همچنین در بخش تعریف متغیرهای موقت (Var_temp) می‌توان در لحظه تعریف، مقدار اولیه یا آرایه (ARRAY) را با تکرار مقداردهی کرد.`
+        ],
+        industrialExample: `یک مهندس کنترل برای محاسبه ۱۲ نقطه کالیبراسیون سنسورهای فشار در مخازن یا محاسبات مثلثاتی موقعیت‌یابی، یک FC در S7-SCL می‌نویسد و آرایه ARRAY[1..12] OF REAL را با مقادیر پیش‌فرض مقداردهی اولیه کرده و در صورت بروز شرایط خاص، SFC46 (نام سمبلیک STP) را فراخوانی می‌کند.`,
+        codeBlocks: [
+          {
+            lang: `SCL — مقداردهی متغیرها، آرایه و ساختار بلاک‌ها (فصل ۱۳ جلد ۲)`,
+            code: `// ساختار تعریف ۵ نوع بلاک در S7-SCL:
+// FUNCTION_BLOCK fb_name ... END_FUNCTION_BLOCK
+// FUNCTION fc_name : function_type ... END_FUNCTION
+// ORGANIZATION_BLOCK ob_name ... END_ORGANIZATION_BLOCK
+// DATA_BLOCK db_name ... END_DATA_BLOCK
+// TYPE udt_name ... END_TYPE
+
+VAR_TEMP
+  Data1 : Real := 13.6;
+  Data2 : ARRAY[1..12] OF REAL := 0.0, 10(100.0), 1.0;
+END_VAR
+
+// مثال دستورات مقداردهی در بدنه برنامه:
+Var1 := 1240;
+In1  := t#2s;
+I0.0 := true;
+QW0  := w#16#FF00;`
+          }
+        ],
+        missingNote: `جزئیات دستورات حلقه‌ها/شرط‌ها (بخش ۹-۱۳)، مثال‌های کامل بخش ۱۰-۱۳ و امکانات Debug بخش ۱۱-۱۳ در گزیده نیامده‌اند.`,
+        commonErrors: [
+          `استفاده از علامت مساوی (=) به جای عملگر انتساب پاسکالی (:=) در دستورات مقداردهی SCL.`,
+          `فراموش کردن تعیین نوع خروجی (function type) هنگام تعریف FUNCTION یا ننوشتن سمی‌کالن (;) در انتهای دستورات.`
+        ],
+        summary: [
+          `S7-SCL زبان سطح بالای شبه‌پاسکال (معادل ST) برای محاسبات پیچیده و مدیریت آرایه‌هاست.`,
+          `هر پنج نوع بلاک OB، FB، FC، DB و UDT را می‌توان در فایل SCL Source تعریف کرد.`
+        ],
+        labType: `scl_builder`,
+        quiz: [
+          {
+            q: `در مثال آرایه فصل ۱۳ (Data2 : ARRAY[1..12] OF REAL := 0.0, 10(100.0), 1.0;) مقدار خانه اول و دوازهم به ترتیب چیست؟`,
+            options: [`هر دو 100.0`, `خانه اول 0.0 و خانه دوازدهم 1.0`, `خانه اول 10.0 و خانه دوازدهم 100.0`, `خطای کامپایل رخ می‌دهد`],
+            answer: 1,
+            explain: `طبق مثال فصل ۱۳ جلد ۲، خانه ۱ مقدار 0.0، خانه‌های ۲ تا ۱۱ (۱۰ خانه) مقدار 100.0 و خانه ۱۲ مقدار 1.0 می‌گیرد.`
+          },
+          {
+            q: `عملگر انتساب مقدار به متغیر در زبان S7-SCL کدام است؟`,
+            options: [`=`, `==`, `:=`, `->`],
+            answer: 2,
+            explain: `در تمام مثال‌های فصل ۱۳ (مثل Var1:=1240; و I0.0:=true;) از عملگر := استفاده شده است.`
+          },
+          {
+            q: `برای تعریف یک نوع داده اشتراکی (UDT) در S7-SCL از کدام کلیدواژه استفاده می‌شود؟`,
+            options: [`DATA_BLOCK ... END_DATA_BLOCK`, `TYPE udt_name ... END_TYPE`, `FUNCTION ... END_FUNCTION`, `STRUCT ... END_STRUCT`],
+            answer: 1,
+            explain: `طبق جدول بخش ۴-۱۳ جلد ۲، Shared data type (UDT) با TYPE udt_name ... END_TYPE تعریف می‌شود.`
+          },
+          {
+            q: `کدام روش برای ایجاد فایل SCL در محیط پروژه ساده‌تر و مستقیم‌تر است؟`,
+            options: [`کلیک راست روی پوشه Source و انتخاب SCL Source`, `نوشتن داخل OB1 به جای LAD`, `ایجاد مستقیم داخل DB`, `استفاده از SFC2`],
+            answer: 0,
+            explain: `طبق بخش ۳-۱۳ جلد ۲، با کلیک راست روی پوشه Source زیرمجموعه S7 Program و انتخاب SCL Source فایل جدید ساخته می‌شود.`
+          },
+          {
+            q: `در مثال فصل ۱۳، سیستم فانکشن SFC46 با چه نام سمبلیکی فراخوانی شده است؟`,
+            options: [`SET_RTM`, `MSK_FLT`, `STP`, `TIME_TCK`],
+            answer: 2,
+            explain: `در بخش زیربرنامه‌های فصل ۱۳ ذکر شده که در سطر سوم SFC46 با نام سمبلیک STP صدا زده شده است.`
+          }
+        ]
+      },
+      {
+        id: `v2_ch14`,
+        volume: `جلد ۲`,
+        chapterRef: `جلد ۲ — فصل ۱۴ (برنامه‌نویسی ترتیبی با S7-Graph: ص ۱۹۴ تا ۲۵۷)`,
+        level: `intermediate`,
+        levelLabel: `متوسط`,
+        sourceStatus: `بسیار کامل (شامل جدول کامل ۷-۱۴)`,
+        title: `فصل ۱۴: برنامه‌نویسی کنترل ترتیبی با S7-Graph`,
+        shortSummary: `پیاده‌سازی چرخه‌های صنعتی مرحله‌به‌مرحله (SFC)، شاخه‌های موازی، ساختار Single Step، اینترلاک و جدول کامل دستورات رویدادمحور.`,
+        goal: `تسلط بر طراحی کنترل‌های ترتیبی در S7-Graph (صرفاً در قالب FB)، شناخت اجزای ۶گانه یک Step، تفاوت دستورات پیوسته و Event-based و استفاده از پارامترهای پیشرفته حالت Maximum.`,
+        explanation: [
+          `در استاندارد IEC 1131-3 زبان SFC (Sequential Function Control) برای ماشین‌آلات ترتیبی طراحی شده است که زیمنس آن را با نام S7-Graph عرضه می‌کند. در S7-Graph فقط می‌توان FB را برنامه‌نویسی کرد (برای OB و FC قابل استفاده نیست) و بهترین روش اجرای آن ساخت یک FB در پوشه Blocks با انتخاب زبان Graph است.`,
+          `هر توالی از Stepها و Transitionها تشکیل می‌شود. در نمای Single Step (از منوی View > Single Step) شش بخش اصلی قابل مشاهده است: ۱) Comment، ۲) Interlock (شرایط قفل ایمنی قابل استفاده در دستورات)، ۳) Supervision و پنجره Addresses، ۴) شماره و نام Step (تغییر شماره باعث تغییر ترتیب اجرا نمی‌شود، ترتیب بر اساس آرایش گرافیکی است)، ۵) دستورات Action، و ۶) Transition (شرط گذر به مرحله بعد).`,
+          `دستورات Action به دو دسته تقسیم می‌شوند: دستورات استاندارد (که در طول فعال بودن Step پیوسته اجرا می‌شوند، مثل S Q0.0 یا CALL FC1) و دستورات مبتنی بر Event که تنها در لحظه رخداد اجرا می‌شوند: S1 (ورود به Step)، S0 (خروج از Step)، V1/V0 (وقوع/رفع خطای Supervision)، L0/L1 (وقوع/قطع Interlock)، A1 (Acknowledge پیام) و R1 (Register شدن).`,
+          `در حالت Maximum فانکشن بلاک تولیدشده، ورودی‌های کنترلی پیشرفته‌ای مانند HALT_SQ (تعلیق توالی)، HALT_TM (توقف زمان‌سنج‌ها)، ZERO_OP (صفر کردن خروجی‌های N,D,L و عدم CALL)، EN_IL و EN_SV در دسترس هستند.`
+        ],
+        industrialExample: `چرخه ۷ مرحله‌ای دریل برقی اتوماتیک کتاب: ۱) روشن شدن سیستم -> ۲) کلمپ شدن قطعه کار -> ۳) روشن شدن پمپ خنک‌کاری -> ۴) پایین آمدن مته تا رسیدن به لیمیت‌سوئیچ انتهایی -> ۵) مکث ۰.۵ ثانیه در نقطه انتهایی -> ۶) بالا رفتن مته تا لیمیت‌سوئیچ اولیه -> ۷) باز شدن کلمپ و خاموش شدن موتور دریل و پمپ خنک‌کاری.`,
+        codeBlocks: [
+          {
+            lang: `S7-Graph — تفاوت دستور پیوسته و Event و فراخوانی FB (فصل ۱۴ جلد ۲)`,
+            code: `// ۱) مقایسه اجرای دستور Action در یک Step:
+S     Q0.0      // تا زمانی که Step فعال است، مرتباً فرمان Set صادر می‌شود
+S1 | S Q0.0     // فقط یک‌بار در لحظه ورود به Step خروجی Q0.0 را Set می‌کند
+S0 | CALL FC1   // فقط یک‌بار در لحظه خروج از Step فانکشن FC1 را صدا می‌زند
+
+// ۲) نمونه فراخوانی FB تولیدشده در OB1:
+CALL FB 1 , DB 1
+  OFF_SQ  := M10.0
+  INIT_SQ := M10.1
+  ACK_EF  := M10.2`
+          }
+        ],
+        missingNote: `مثال‌های عددی متعدد بخش ۶-۱۴ به جز مثال دریل برقی و شاخه موازی در گزیده برش خورده‌اند، اما کل جدول دستورات بخش ۷-۱۴ به صورت کامل موجود است.`,
+        commonErrors: [
+          `تلاش برای ساختن برنامه S7-Graph روی بلاک‌های OB یا FC (تنها FB قابل برنامه‌نویسی با S7-Graph است).`,
+          `تصور اینکه تغییر شماره Step (مثلاً تغییر S1 به S6) ترتیب اجرا را عوض می‌کند (ترتیب اجرا فقط تابع چینش گرافیکی خطوط است).`,
+          `نوشتن CALL FC1 بدون Event (مثل S1 یا S0) در حالی که هدف اجرای یک‌باره بوده است؛ بدون Event فانکشن در تمام مدت فعالیت Step تکرار می‌شود.`
+        ],
+        summary: [
+          `S7-Graph ابزار گرافیکی کنترل ترتیبی روی FB است و از شاخه‌های موازی انتخابی (Alternative Branch) نیز پشتیبانی می‌کند.`,
+          `رویدادهای S1, S0, V1, V0, L0, L1, A1, R1 به همراه دستورات N, S, R, D, L, CALL و تایمر/کانترهای TL, TD, TR, C S, C U, C D, C R کنترل دقیق گام‌ها را ممکن می‌سازند.`
+        ],
+        labType: `graph_drill`,
+        quiz: [
+          {
+            q: `در STEP 7 کدام نوع بلاک را می‌توان با زبان S7-Graph برنامه‌نویسی کرد؟`,
+            options: [`فقط OB`, `فقط FC`, `فقط FB`, `هر سه نوع OB، FC و FB`],
+            answer: 2,
+            explain: `در بخش ۱-۱۴ جلد ۲ تاکید شده است که در بین بلاک‌های برنامه‌نویسی فقط FB را می‌توان با S7-Graph نوشت.`
+          },
+          {
+            q: `رویداد S0 در ستون Event دستورات S7-Graph به چه معناست؟`,
+            options: [`در لحظه ورود به Step`, `در لحظه خروج از Step`, `هنگام وقوع خطای Supervision`, `هنگام فعال شدن Interlock`],
+            answer: 1,
+            explain: `طبق جدول بخش ۷-۱۴ جلد ۲، S1 هنگام ورود به Step و S0 هنگام خروج از Step اجرا می‌شود.`
+          },
+          {
+            q: `کدام ورودی در حالت Maximum بلاک S7-Graph تمام دستورات زمانی (L و D) و زمان‌سنج Stepها را معلق می‌کند؟`,
+            options: [`HALT_SQ`, `HALT_TM`, `ZERO_OP`, `EN_IL`],
+            answer: 1,
+            explain: `طبق جدول بخش ۵-۱۴ جلد ۲، HALT_TM دستورات مبتنی بر زمان L و D و زمان‌سنج Stepها را به حالت تعلیق درمی‌آورد.`
+          },
+          {
+            q: `در شاخه موازی انتخابی (Alternative Branch)، اگر دو سوئیچ شرط هر دو شاخه دقیقاً همزمان فعال شوند چه رخ می‌دهد؟`,
+            options: [`هیچ شاخه‌ای اجرا نمی‌شود`, `PLC متوقف می‌شود`, `برنامه Stepهای هر دو شاخه را اجرا می‌کند`, `همیشه شاخه راست انتخاب می‌شود`],
+            answer: 2,
+            explain: `طبق متن ص ۲۰۳ جلد ۲، اگر هر دو سوئیچ همزمان در یک لحظه فعال شوند، برنامه Stepهای هر دو شاخه را اجرا می‌کند.`
+          },
+          {
+            q: `تفاوت دستور D و L در جدول دستورات استاندارد S7-Graph چیست؟`,
+            options: [`D با تاخیر n ثانیه یک می‌شود و با خروج صفر می‌شود؛ L فوری یک و پس از n ثانیه صفر می‌شود`, `هر دو دقیقاً یک کار می‌کنند`, `D مخصوص کانتر است`, `L فقط با خطای V1 فعال می‌شود`],
+            answer: 0,
+            explain: `طبق جدول ۷-۱۴ جلد ۲، D پس از n ثانیه یک شده و با خروج از Step صفر می‌شود، اما L بلافاصله یک شده و پس از n ثانیه صفر می‌گردد.`
+          }
+        ]
+      },
+      {
+        id: `v2_ch15`,
+        volume: `جلد ۲`,
+        chapterRef: `جلد ۲ — فصل ۱۵ (افزونگی نرم‌افزاری: ص ۲۶۰ تا ۲۸۹ — مهندس نوشین سعیدی)`,
+        level: `advanced`,
+        levelLabel: `پیشرفته`,
+        sourceStatus: `ساختار FB101 و قواعد کلیدی موجود`,
+        title: `فصل ۱۵: افزونگی نرم‌افزاری (Software Redundancy)`,
+        shortSummary: `افزایش دسترس‌پذیری خط تولید با دو PLC معمولی از طریق منطق نرم‌افزاری FB101، پرش در حالت Standby و قواعد تایمرهای IEC.`,
+        goal: `درک جایگاه افزونگی نرم‌افزاری در سیستم‌های میانی، شناخت معماری فراخوانی FB101/DB5 در ابتدا و انتهای OB1 یا OB35، نحوه تفکیک برنامه افزونه و علت ممنوعیت تایمر/کانتر S7.`,
+        explanation: [
+          `در فرآیندهایی که توقف خط تولید هزینه‌زا است اما وسعت فرآیند خرید سخت‌افزار کامل S7-400H را توجیه نمی‌کند، از مکانیزم افزونگی نرم‌افزاری (Software Redundancy) برای انتقال کنترل از سیستم اصلی (Master) به پشتیبان (Standby) استفاده می‌شود.`,
+          `الگوی پیشنهادی کتاب در OB1 یا OB35 بر پایه فراخوانی دو مرحله‌ای FB101 (با Instance DB5 و DB_WORK_NO := DB1) استوار است: یک‌بار در ابتدای بلاک با CALL_POSITION := TRUE و بار دیگر در انتهای بلاک با CALL_POSITION := FALSE تا اتمام پردازش افزونه اعلام شود.`,
+          `بلافاصله بعد از فراخوانی اولیه FB101، بیت وضعیت DB5.DBX 9.1 بررسی می‌شود. اگر این بیت نشان دهد که CPU در حال حاضر به عنوان سیستم پشتیبان (Standby) عمل می‌کند، با دستور پرش (SPB M001) از اجرای برنامه کاربردی افزونه صرف‌نظر کرده و مستقیماً به برنامه ارتباطی (M001: CALL FC 1 / CALL FC 2) می‌رود تا ارتباط‌ها در پشتیبان نیز زنده بماند.`,
+          `برای ارتباط یکپارچه با یک سیستم افزونه دیگر، مجموعاً ۴ ارتباط لازم است (۲ ارتباط از سیستم اصلی و ۲ ارتباط از سیستم پشتیبان به سیستم مقابل).`
+        ],
+        industrialExample: `یک خط فرآیندی با دو عدد S7-300 (مثلاً در مثال کتاب بخش ۱۳-۱۵) به جای یک PLC تنها نصب می‌شود. در OB35 ابتدا FB101 وضعیت Master/Standby را می‌سنجد؛ CPU اصلی برنامه کنترلی پمپ‌ها و شیرها را اجرا کرده و در انتهای OB35 داده‌های DB1 را همگام می‌کند، در حالی که CPU پشتیبان فقط بخش ارتباطی M001 را اجرا می‌کند تا آماده تحویل فوری کنترل باشد.`,
+        codeBlocks: [
+          {
+            lang: `STL — الگوی اجرای افزونگی نرم‌افزاری در OB1 یا OB35 (فصل ۱۵ جلد ۲)`,
+            code: `// ۱) فراخوانی ابتدایی برای خواندن وضعیت و کنترل
+CALL FB 101 , DB5
+  DB_WORK_NO    := DB1
+  CALL_POSITION := TRUE
+  RETURN_VAL    := MW6
+  EXT_INFO      := MW8
+
+// ۲) اگر CPU پشتیبان است، از برنامه افزونه بپر به M001
+U   DB5.DBX 9.1
+SPB M001
+
+// --- محل نوشتن برنامه کاربردی افزونه (Redundant Application) ---
+
+M001: CALL FC 1
+      CALL FC 2
+// --- محل برنامه ارتباطی (در هر دو سیستم اجرا می‌شود) ---
+
+// ۳) فراخوانی انتهایی برای اعلام پایان چرخه افزونه
+CALL FB 101 , DB5
+  DB_WORK_NO    := DB1
+  CALL_POSITION := FALSE
+  RETURN_VAL    := MW10
+  EXT_INFO      := MW12`
+          }
+        ],
+        missingNote: `جزئیات کد کامل داخل FC1، جدول کامل مدول‌های مجاز در بخش ۹-۱۵ و کل پروژه مثال S7-300 در بخش ۱۳-۱۵ در گزیده منبع برش خورده‌اند.`,
+        commonErrors: [
+          `استفاده از تایمرها و شمارنده‌های استاندارد S7 در بخش افزونه برنامه: این داده‌ها بین سیستم اصلی و پشتیبان قابل انتقال نیستند و حتماً باید از تایمر/کانتر نوع IEC استفاده کرد.`,
+          `فراموش کردن فراخوانی FB101 با CALL_POSITION := FALSE در انتهای OB1/OB35 یا اجرا نکردن بخش ارتباطی روی سیستم پشتیبان.`,
+          `ادغام کردن بخش‌های معمولی و افزونه برنامه بدون تفکیک ساختاری.`
+        ],
+        summary: [
+          `FB101 دو بار در OB1 یا OB35 (ابتدا با CALL_POSITION:=TRUE و در پایان با FALSE) فراخوانی می‌شود و بیت DB5.DBX 9.1 پرش سیستم پشتیبان را کنترل می‌کند.`,
+          `در بخش افزونه برنامه منحصراً باید از تایمرها و کانترهای نوع IEC استفاده شود.`
+        ],
+        labType: `swr_flow`,
+        quiz: [
+          {
+            q: `در برنامه افزونگی نرم‌افزاری، چرا در بخش افزونه باید منحصراً از تایمرها و کانترهای نوع IEC استفاده کرد؟`,
+            options: [`چون تایمر S7 سرعت کمی دارد`, `چون داده‌های تایمر و کانتر نوع S7 بین دو سیستم قابل انتقال نیستند`, `چون در OB35 کار نمی‌کنند`, `چون IEC رایگان است`],
+            answer: 1,
+            explain: `طبق بخش ملاحظات فصل ۱۵ جلد ۲، داده‌های مربوط به زمان‌سنج‌ها و شمارنده‌های نوع S7 را نمی‌توان بین دو سیستم منتقل کرد.`
+          },
+          {
+            q: `مقدار پارامتر CALL_POSITION در فراخوانی انتهایی FB101 در پایان OB1 یا OB35 چه باید باشد؟`,
+            options: [`TRUE`, `FALSE`, `DB1`, `M001`],
+            answer: 1,
+            explain: `طبق جدول ساختار برنامه فصل ۱۵، در ابتدا CALL_POSITION := TRUE و در انتها CALL_POSITION := FALSE تنظیم می‌شود.`
+          },
+          {
+            q: `در کد استاندارد فصل ۱۵، دستور U DB5.DBX 9.1 و SPB M001 چه کاری انجام می‌دهد؟`,
+            options: [`CPU را متوقف می‌کند`, `اگر CPU پشتیبان باشد از اجرای برنامه کاربردی افزونه صرف‌نظر کرده و به بخش ارتباطی می‌رود`, `هر دو CPU را همزمان Master می‌کند`, `تایمرهای S7 را ریست می‌کند`],
+            answer: 1,
+            explain: `مطابق شرح جدول فصل ۱۵، وقتی CPU به عنوان سیستم پشتیبان تلقی شود با این پرش از برنامه افزونه صرف‌نظر می‌کند تا برنامه ارتباطی در M001 اجرا شود.`
+          },
+          {
+            q: `برای برقراری ارتباط مستقل بین دو سیستم افزونه، چند ارتباط باید تنظیم شود؟`,
+            options: [`یک ارتباط`, `دو ارتباط`, `چهار ارتباط (۲ از اصلی و ۲ از پشتیبان)`, `هشت ارتباط`],
+            answer: 2,
+            explain: `طبق بخش «ارتباط با یک سیستم افزونه دیگر» در فصل ۱۵، چهار ارتباط (دو تا از اصلی و دو تا از پشتیبان) لازم است.`
+          },
+          {
+            q: `افزونگی نرم‌افزاری در چه زمانی نسبت به افزونگی سخت‌افزاری (فصل ۱۶) انتخاب می‌شود؟`,
+            options: [`وقتی فرآیند نیازمند سطح بسیار بالای دسترس‌پذیری سخت‌افزاری نباشد ولی توقف خط هزینه‌زا باشد`, `فقط در سیستم‌های ایمنی F`, `فقط برای پروژه‌های تک‌سنسوری`, `وقتی از S7-400H استفاده می‌کنیم`],
+            answer: 0,
+            explain: `طبق مقدمه ۱۵-۱ جلد ۲، در فرآیندهایی که گستردگی آن به حد استفاده از افزونگی سخت‌افزاری فصل ۱۶ نیست از مکانیزم نرم‌افزاری استفاده می‌شود.`
+          }
+        ]
+      },
+      {
+        id: `v2_ch16`,
+        volume: `جلد ۲`,
+        chapterRef: `جلد ۲ — فصل ۱۶ (افزونگی سخت‌افزاری S7-400H: ص ۲۹۸ تا ۳۴۸)`,
+        level: `advanced`,
+        levelLabel: `پیشرفته`,
+        sourceStatus: `مثال Redundant I/O، ۱۰ قانون و MDT موجود`,
+        title: `فصل ۱۶: افزونگی سخت‌افزاری (S7-400H) و Redundant I/O`,
+        shortSummary: `معماری دو CPU همزمان در S7-400H، منطق خواندن دوگانه I/O، قوانین ۱۰گانه پیکربندی رَک‌ها و محاسبه MDT.`,
+        goal: `آشنایی با منطق Redundant I/O در OB1، تسلط بر ۱۰ قانون پیکربندی سخت‌افزار S7-400H در STEP 7 و درک مفاهیم MTBF، MDT و Diagnostic Coverage.`,
+        explanation: [
+          `سیستم S7-400H بالاترین سطح دسترس‌پذیری (Availability) را از طریق افزونگی سخت‌افزاری فراهم می‌کند. علاوه بر دو CPU، کارت‌های ورودی و خروجی نیز می‌توانند به صورت Redundant متصل شوند.`,
+          `در الگوی مثال Redundant I/O کتاب، دو کارت DI یکی در Rack0 (آدرس پایه ۸) و دیگری در Rack1 (آدرس پایه ۱۲) قرار دارند. در OB1، Master CPU ابتدا ماژول A را می‌خواند؛ در صورت خطای خواندن، در تلاش دوم به ماژول B مراجعه می‌کند و اگر هر دو معیوب بودند، برنامه با مقدار جایگزین (Substitute Value) به کار ادامه می‌دهد.`,
+          `پیکربندی S7-400H در STEP 7 دارای ۱۰ قانون سخت‌گیرانه است؛ از جمله دانلود اجباری OB70 و OB72، تطابق دقیق اسلات‌ها، کد سفارش و Version ماژول‌های افزونه، تخصیص رَک‌های زوج فقط به CPU0 و فرد فقط به CPU1 (تا سقف ۲۰ رَک اضافی)، محدودیت رَک‌های ۰ تا ۶ برای ماژول‌های C-BUS و دانلود نهایی صرفاً به CPU0.`,
+          `در ارزیابی قابلیت اطمینان، زمان توقف میانگین (MDT) برابر است با مجموع زمان شناسایی عیب و زمان تعمیر. در S7-400H زمان شناسایی عیب حدود نصف سیکل تست پیش‌فرض ۹۰ دقیقه‌ای (یعنی ۴۵ دقیقه) و زمان تعمیر معمولاً ۴ ساعت است و پوشش عیب‌یابی (dc) حدود ۹۵٪ می‌باشد.`
+        ],
+        industrialExample: `یک مهندس در پالایشگاه می‌خواهد ترانسدیوسر جریان ۲ سیمه را به صورت Redundant به دو کارت ورودی متصل کرده و دو کارت DI در Rack0 (آدرس ۸) و Rack1 (آدرس ۱۲) تعریف کند. طبق قوانین فصل ۱۶، ابتدا یک رَک را کامل می‌چیند، آن را کپی می‌کند، از یکی بودن Version هر دو IM153-2 مطمئن می‌شود و پروژه را فقط به CPU0 دانلود می‌نماید.`,
+        codeBlocks: [
+          {
+            lang: `الگوی منطقی Redundant DI و ۱۰ قانون پیکربندی (فصل ۱۶ جلد ۲)`,
+            code: `// مثال خواندن Redundant DI در OB1:
+// Module A -> Rack0, Base Address = 8
+// Module B -> Rack1, Base Address = 12
+// Step 1: Master CPU reads Module A
+// Step 2: If read error -> Attempt 2 reads Module B
+// Step 3: If Module B also fails -> Use Substitute Value
+
+// شاخص‌های S7-400H در کتاب:
+// Test Cycle (default) = 90 min  -> Fault Detection ≈ 45 min
+// Repair Time (typical) = 4 hours
+// Diagnostic Coverage (dc) ≈ 95%`
+          }
+        ],
+        missingNote: `در فرمول MTBF1V2 در گزیده، خط فرمول ریاضی اصلی در برش تصویر افتاده است و فقط تعریف متغیرها (MTBF، MDT و Availability) و مقادیر عددی ۴۵ دقیقه، ۴ ساعت و ۹۵٪ در متن موجود است.`,
+        commonErrors: [
+          `قرار دادن یک کارت افزونه با کد سفارش (Order Number) یا Version متفاوت از کارت همتای خود.`,
+          `اختصاص رَک اضافی فرد به CPU0 یا شروع شماره رَک CP از عدد فرد (مثلاً ۳ و ۴ غلط است؛ باید زوج و ترتیبی مثل ۲ و ۳ باشد).`,
+          `تلاش برای دانلود پیکربندی به CPU1 به صورت دستی یا جا گذاشتن OB70 و OB72 در پوشه Blocks.`
+        ],
+        summary: [
+          `در S7-400H رَک‌های زوج به CPU0 و فرد به CPU1 تعلق دارند، ماژول‌های C-BUS در رَک‌های ۰ تا ۶ قرار می‌گیرند و دانلود فقط به CPU0 انجام می‌شود.`,
+          `MDT برابر است با زمان شناسایی (حدود ۴۵ دقیقه در سیکل ۹۰ دقیقه‌ای) به علاوه زمان تعمیر (معمولاً ۴ ساعت).`
+        ],
+        labType: `h_system_lab`,
+        quiz: [
+          {
+            q: `در پیکربندی S7-400H در STEP 7، عمل دانلود پس از اتمام پیکربندی به کدام CPU انجام می‌شود؟`,
+            options: [`فقط به CPU0`, `فقط به CPU1`, `ابتدا به CPU1 و سپس CPU0`, `به هر دو به صورت همزمان با دو کابل`],
+            answer: 0,
+            explain: `طبق قانون ۱۰ بخش ۵-۱۶ جلد ۲، عمل دانلود در STEP 7 صرفاً به CPU0 انجام می‌شود.`
+          },
+          {
+            q: `رَک‌های اضافی در سیستم S7-400H چگونه بین دو CPU تقسیم می‌شوند؟`,
+            options: [`تفاوتی ندارد`, `رَک‌های زوج فقط به CPU0 و رَک‌های فرد فقط به CPU1`, `رَک‌های زوج فقط به CPU1`, `همه رَک‌ها به CPU0`],
+            answer: 1,
+            explain: `طبق قانون ۵ فصل ۱۶، حداکثر ۲۰ رَک اضافی مجاز است که زوج‌ها فقط به CPU0 و فردها فقط به CPU1 اختصاص می‌یابند.`
+          },
+          {
+            q: `در مثال Redundant I/O فصل ۱۶، اگر هم ماژول A (در Rack0) و هم ماژول B (در Rack1) خطای خواندن بدهند، برنامه چه می‌کند؟`,
+            options: [`سیستم متوقف می‌شود`, `مقدار صفر می‌گذارد`, `با مقدار Substitute Value کار می‌کند`, `به Rack2 می‌رود`],
+            answer: 2,
+            explain: `طبق شرح مثال Redundant I/O در فصل ۱۶، در صورت مشکل در ماژول B، برنامه با مقدار Substitute Value کار خواهد کرد.`
+          },
+          {
+            q: `زمان شناسایی عیب در S7-400H با سیکل تست پیش‌فرض ۹۰ دقیقه حدوداً چقدر برآورد شده است؟`,
+            options: [`۵ دقیقه`, `۴۵ دقیقه (نصف سیکل تست)`, `۹۰ دقیقه`, `۴ ساعت`],
+            answer: 1,
+            explain: `طبق بخش ۸-۱۶ جلد ۲، زمان شناسایی عیب حدود نصف زمان سیکل تست (۴۵ دقیقه) و زمان تعمیر معمولاً ۴ ساعت است.`
+          },
+          {
+            q: `ماژول‌های متصل به باس شبکه (C-BUS) در سیستم S7-400H فقط در کدام رَک‌ها می‌توانند قرار گیرند؟`,
+            options: [`رَک‌های ۰ تا ۲۰`, `رَک‌های ۰ تا ۶`, `رَک‌های ۲ تا ۱۰`, `فقط رَک ۰`],
+            answer: 1,
+            explain: `طبق قانون ۶ بخش ۵-۱۶ جلد ۲، ماژول‌های متصل به C-BUS فقط در رَک‌های ۰ تا ۶ قرار می‌گیرند.`
+          }
+        ]
+      },
+      {
+        id: `v2_ch17`,
+        volume: `جلد ۲`,
+        chapterRef: `جلد ۲ — فصل ۱۷ (سیستم‌های ایمن Fail Safe & FH: ص ۳۵۶ تا ۳۸۴ — مهندس نوشین سعیدی)`,
+        level: `advanced`,
+        levelLabel: `پیشرفته`,
+        sourceStatus: `سرفصل‌ها و نکات امنیتی و Online موجود`,
+        title: `فصل ۱۷: سیستم‌های ایمن و مقاوم در برابر خطا (S7-400F / FH)`,
+        shortSummary: `آشنایی با الزامات امنیتی رمز عبور در CFC و SIMATIC Manager و رفتار حساس بلاک‌های F در حالت Online و مد HOLD.`,
+        goal: `شناخت عملیات نیازمند رمز عبور و سطح مجاز دسترسی در سیستم‌های ایمنی Fail Safe و پرهیز از خطاهای مرگبار مانند تغییر Online ورودی/خروجی بلاک‌های F.`,
+        explanation: [
+          `سیستم‌های Fail Safe (F) و ترکیبی Fail Safe / Fault Tolerant (FH) برای فرآیندهای حساس ایمنی طراحی می‌شوند که در صورت بروز خطر، فرآیند را به وضعیت ایمن هدایت کنند.`,
+          `اگرچه بسیاری از قابلیت‌های سیستم برنامه‌ریز مشابه PLCهای معمولی است، اما برای جلوگیری از دستکاری غیرمجاز منطق ایمنی، پنج عملیات کلیدی منحصراً نیازمند ورود رمز عبور و احراز سطح دسترسی مجاز هستند: ۱) بارگذاری کل برنامه از CFC یا SIMATIC Manager، ۲) بارگذاری تغییرات برنامه F از CFC، ۳) بارگذاری و تشخیص بلاک‌های F از SIMATIC Manager، ۴) بارگذاری روی حافظه EPROM در CPU و ۵) Reset کردن حافظه.`,
+          `دو نکته بسیار حیاتی در بهره‌برداری سیستم‌های F/FH وجود دارد که نادیده گرفتن آن‌ها باعث توقف ناگهانی CPU می‌شود: نخست اینکه تغییر مقادیر I/O بلاک‌های نوع F در حالت Online بلافاصله CPU را متوقف (STOP) می‌کند؛ دوم اینکه پس از درخواست مد HOLD (برای ایجاد Breakpoint در برنامه)، برای بازگشت به کار عادی حتماً باید Cold Restart یا Warm Restart انجام شود.`
+        ],
+        industrialExample: `در یک واحد پتروشیمی مجهز به S7-400FH، تکنسین حین تست در حالت Online می‌خواهد مقدار یک ورودی ایمنی در بلاک F را مستقیماً تغییر دهد (Force/Modify)؛ به محض اعمال تغییر، مکانیزم ایمنی این تداخل را به عنوان خطای خطرناک شناسایی کرده و CPU را متوقف می‌کند.`,
+        codeBlocks: [
+          {
+            lang: `چک‌لیست عملیات نیازمند Password و قیود اجرایی S7-400F/FH (فصل ۱۷ جلد ۲)`,
+            code: `[نیازمند رمز عبور و سطح مجاز دسترسی]
+1. Download full program (CFC / SIMATIC Manager)
+2. Download changes of F-Program (CFC)
+3. Download & Diagnose F-Blocks (SIMATIC Manager)
+4. Download to EPROM in CPU
+5. Memory Reset (CFC / SIMATIC Manager)
+
+[قیود بحرانی اجرا]
+- Online modification of F-Block I/O values -> CPU STOPS!
+- After HOLD mode (Breakpoint) -> Must perform Cold or Warm Restart.`
+          }
+        ],
+        missingNote: `متن جزئی زیرفصل‌های ۱-۱۷ تا ۱۴-۱۷ (نظیر انواع ترکیب‌بندی‌ها و جزئیات ارتباطات ایمنی) در گزیده کتاب نیامده است و فقط فهرست کامل فصل و بخش «وظایف سیستم برنامه‌ریز و نکات مهم» موجود است.`,
+        commonErrors: [
+          `تلاش برای تغییر مقادیر I/O بلاک‌های نوع F در حالت Online که مستقیماً منجر به STOP شدن CPU می‌شود.`,
+          `ادامه کار پس از فعال کردن مد HOLD (Breakpoint) بدون انجام Cold Restart یا Warm Restart.`,
+          `شروع کار با بلاک‌های F یا Memory Reset بدون داشتن رمز عبور و سطح دسترسی مهندسی.`
+        ],
+        summary: [
+          `پنج عملیات بارگذاری، تغییر، تشخیص، نوشتن روی EPROM و Reset حافظه در سیستم F/FH نیاز به رمز عبور دارند.`,
+          `تغییر Online در I/O بلاک‌های F باعث توقف CPU می‌شود و پس از مد HOLD انجام Cold/Warm Restart الزامی است.`
+        ],
+        labType: `safety_sim`,
+        quiz: [
+          {
+            q: `اگر در حالت Online مقادیر I/O مربوط به بلاک‌های نوع F تغییر داده شود، چه نتیجه‌ای رخ می‌دهد؟`,
+            options: [`تغییر بدون مشکل اعمال می‌شود`, `فقط یک Warning ثبت می‌شود`, `CPU متوقف (STOP) خواهد شد`, `برنامه به صورت خودکار به CFC برمی‌گردد`],
+            answer: 2,
+            explain: `طبق بخش نکات مهم فصل ۱۷ جلد ۲، چنانچه در حالت Online مقادیر I/O بلاک‌های نوع F تغییر داده شود، CPU متوقف خواهد شد.`
+          },
+          {
+            q: `پس از درخواست مد HOLD (برای ایجاد Breakpoint) در سیستم S7-400F/FH چه اقدامی لازم است؟`,
+            options: [`انجام Cold Restart یا Warm Restart`, `پاک کردن EPROM`, `تغییر رمز عبور`, `باز کردن OB1`],
+            answer: 0,
+            explain: `طبق نکته دوم فصل ۱۷، پس از درخواست مد HOLD باید Cold Restart یا Warm Restart انجام شود.`
+          },
+          {
+            q: `کدام یک از عملیات زیر در سیستم F نیازمند بررسی رمز عبور و سطح مجاز دسترسی است؟`,
+            options: [`بارگذاری تغییرات برنامه F از محیط CFC`, `Reset کردن حافظه از SIMATIC Manager`, `بارگذاری روی حافظه EPROM در CPU`, `همه موارد فوق`],
+            answer: 3,
+            explain: `طبق فهرست بخش «وظایف و قابلیت‌های سیستم برنامه‌ریز» در فصل ۱۷، هر سه مورد (و همچنین بارگذاری کل برنامه و تشخیص بلاک‌های F) نیاز به رمز عبور دارند.`
+          },
+          {
+            q: `کدام ابزار مهندسی در فصل ۱۷ به عنوان محیط بارگذاری تغییرات برنامه F در کنار SIMATIC Manager نام برده شده است؟`,
+            options: [`S7-Graph`, `CFC`, `DOCPRO`, `S7-PDIAG`],
+            answer: 1,
+            explain: `در فصل ۱۷ بارگذاری کل برنامه، بارگذاری تغییرات برنامه F و Reset حافظه از محیط CFC یا SIMATIC Manager ذکر شده است.`
+          },
+          {
+            q: `عبارت F و FH در نام‌گذاری S7-400F/FH بیانگر چه نوع سیستم‌هایی است؟`,
+            options: [`Fast و High-speed`, `Fail Safe و Fault Tolerant`, `Fieldbus و Hardware`, `Floating و Hybrid`],
+            answer: 1,
+            explain: `طبق عنوان فصل ۱۷ جلد ۲، این فصل به سیستم‌های Fail Safe & Fault Tolerant Systems اختصاص دارد.`
+          }
+        ]
+      },
+      {
+        id: `v2_app7`,
+        volume: `جلد ۲`,
+        chapterRef: `جلد ۲ — ضمیمه ۷ (برنامه‌های کاربردی CPUهای Compact: ص ۳۹۰ تا ۴۵۷)`,
+        level: `advanced`,
+        levelLabel: `پیشرفته`,
+        sourceStatus: `فهرست ۱۱ برنامه + بخش‌هایی از SFB44 و SFB48 موجود`,
+        title: `ضمیمه ۷: برنامه‌های کاربردی صنعتی با CPUهای Compact (IFM و 31xC)`,
+        shortSummary: `نگاهی به ۱۱ برنامه کاربردی کتاب شامل شمارش بطری‌پرکنی، موقعیت‌یابی با SFB44 و اندازه‌گیری سرعت شافت با SFB48.`,
+        goal: `آشنایی با کاربردهای صنعتی CPU312/314 IFM و CPU31xC در ضمیمه ۷ و تحلیل بخش‌های موجود از برنامه‌های موقعیت‌یابی SFB44 و سنجش سرعت شافت SFB48.`,
+        explanation: [
+          `ضمیمه ۷ کتاب شامل ۱۱ پروژه صنعتی کامل برای CPUهای Compact زیمنس است: برنامه‌های ۱ تا ۳ درباره شمارش بطری‌پرکنی با CPU312 IFM و SFB29؛ برنامه ۴ اندازه‌گیری سرعت شافت با SFB30؛ برنامه‌های ۵ و ۶ کنترل موقعیت کنتاکتوری و برش مبتنی بر درایو با CPU314 IFM و SFB39؛ و برنامه‌های ۷ تا ۱۱ روی CPU31xC به ترتیب با SFB44 (موقعیت‌یابی آنالوگ)، SFB46 (دیجیتال)، SFB47 (شمارش)، SFB48 (سرعت شافت) و SFB49 (کنترل دما با PWM).`,
+          `در گزیده موجود از برنامه موقعیت‌یابی (SFB44)، متغیرهای موقعیت هدف به صورت DINT تعریف شده‌اند: Pos1=10000 (نوار تغذیه)، Pos2=180000 (ماشین پردازش)، Pos3=300000 (ایستگاه تست) و Pos4=450000 (نوار تحویل) همراه با سرعت سریع Speed_FAST=600 و سرعت آهسته Speed_SLOW=100؛ و مقادیر پیش‌فرض شتاب و تفاوت سوئیچینگ در OB100 تنظیم می‌شوند.`,
+          `در برنامه ۱۰ (اندازه‌گیری سرعت شافت با SFB48 روی CPU31xC)، پروکسیمیتی سوئیچ متناسب با دور موتور پالس می‌فرستد. با رسیدن سیگنال Start، اندازه‌گیری فرکانس شروع شده و برنامه با مقایسه سرعت واقعی Speed_Val با حد بالا و پایین محاسبه‌شده، بیت‌های STATUS_U (حد بالا) یا STATUS_O (حد پایین) را فعال می‌کند.`
+        ],
+        industrialExample: `در خط بطری‌پرکنی (برنامه‌های ۱ تا ۳ و فراخوانی CALL FB 12, DB 12 در OB1) از شمارش سخت‌افزاری استفاده می‌شود، و در خط نوار نقاله ماشین‌کاری با SFB44 محور بین چهار ایستگاه ۱۰٬۰۰۰ تا ۴۵۰٬۰۰۰ با دو سرعت سریع (۶۰۰) و آهسته (۱۰۰) جابه‌جا می‌شود.`,
+        codeBlocks: [
+          {
+            lang: `STL/DB Source — پارامترهای موقعیت‌یابی و فراخوانی OB1 (ضمیمه ۷ جلد ۲)`,
+            code: `// بخش‌هایی از تعریف پارامترهای موقعیت‌یابی در گزیده ضمیمه ۷:
+Pos1       : DINT := L#10000;   // Feed conveyor
+Pos2       : DINT := L#180000;  // Processing machine
+Pos3       : DINT := L#300000;  // Testing station
+Pos4       : DINT := L#450000;  // Delivery conveyor
+Speed_FAST : DINT := L#600;     // Rapid speed
+Speed_SLOW : DINT := L#100;     // Slow speed
+// Default acceleration/deceleration & switchover values set in OB100
+
+// فراخوانی نمونه در OB1:
+ORGANIZATION_BLOCK OB 1
+BEGIN
+  NETWORK
+  TITLE = Call of sample "Counting 2, Filling station"
+  CALL FB 12 , DB 12 ;
+  BE ;
+END_ORGANIZATION_BLOCK`
+          }
+        ],
+        missingNote: `متن کامل برنامه‌های ۱ تا ۶، ۸، ۹ و ۱۱ و نیز فرمول دقیق محاسبه حد بالا و حد پایین سرعت در برنامه ۱۰ (SFB48) در گزیده منبع برش خورده و موجود نیستند.`,
+        commonErrors: [
+          `مقداردهی نکردن پارامترهای اولیه شتاب، کاهش سرعت و تفاوت سوئیچینگ در OB100 هنگام راه‌اندازی برنامه موقعیت‌یابی.`,
+          `اشتباه گرفتن SFB44 (موقعیت‌یابی با خروجی آنالوگ) با SFB46 (موقعیت‌یابی با خروجی‌های دیجیتال).`
+        ],
+        summary: [
+          `ضمیمه ۷ کاربرد عملی SFBهای مجتمع در CPUهای Compact را در ۱۱ سناریوی شمارش، سرعت شافت، موقعیت‌یابی و PWM نمایش می‌دهد.`,
+          `تنظیمات پیش‌فرض دینامیک حرکت در OB100 و فراخوانی FBهای نمونه در OB1 انجام می‌شود.`
+        ],
+        labType: `none`,
+        quiz: [
+          {
+            q: `در ضمیمه ۷، برای انجام Positioning با خروجی آنالوگ و خروجی دیجیتال روی CPU31xC به ترتیب از کدام SFBها استفاده می‌شود؟`,
+            options: [`SFB29 و SFB30`, `SFB44 و SFB46`, `SFB47 و SFB48`, `SFB39 و SFB49`],
+            answer: 1,
+            explain: `طبق فهرست ضمیمه ۷ جلد ۲، برنامه ۷ با SFB44 (خروجی آنالوگ) و برنامه ۸ با SFB46 (خروجی‌های دیجیتال) انجام می‌شود.`
+          },
+          {
+            q: `در برنامه ۱۱ ضمیمه ۷، کدام فانکشن برای کنترل دما از طریق PWM در CPU31xC به کار رفته است؟`,
+            options: [`SFB47`, `SFB48`, `SFB49`, `SFB29`],
+            answer: 2,
+            explain: `طبق فهرست کتاب: «برنامه ۱۱: استفاده از PWM برای کنترل دما با CPU31xC و توسط SFB49».`
+          },
+          {
+            q: `در کد نمونه موقعیت‌یابی ضمیمه ۷، مقادیر پیش‌فرض شتاب و سرعت در کدام OB تنظیم می‌شوند؟`,
+            options: [`OB1`, `OB35`, `OB100`, `OB121`],
+            answer: 2,
+            explain: `در کامنت کد منبع ذکر شده است: Default values see OB100 (شتاب، کاهش سرعت و سرعت در OB100 ست می‌شوند).`
+          },
+          {
+            q: `در برنامه ۱۰ (SFB48)، با رسیدن سرعت واقعی Speed_Val به حد بالا یا حد پایین کدام بیت‌ها فعال می‌شوند؟`,
+            options: [`STATUS_U و STATUS_O`, `OV و OS`, `S_STOP و S_REF`, `RLO و STA`],
+            answer: 0,
+            explain: `طبق متن برنامه ۱۰ در گزیده ضمیمه ۷، با رسیدن به حد بالا بیت STATUS_U و حد پایین بیت STATUS_O فعال می‌گردد.`
+          },
+          {
+            q: `در برنامه‌های ۱ تا ۳ ضمیمه ۷ (فرآیند بطری‌پرکنی) از کدام CPU و SFB استفاده شده است؟`,
+            options: [`CPU314 IFM و SFB39`, `CPU312 IFM و SFB29`, `CPU31xC و SFB49`, `S7-400H و FB101`],
+            answer: 1,
+            explain: `طبق فهرست ضمیمه ۷، برنامه‌های ۱ تا ۳ از CPU312 IFM همراه با SFB29 استفاده می‌کنند.`
+          }
+        ]
+      },
+      {
+        id: `v2_app8`,
+        volume: `جلد ۲`,
+        chapterRef: `جلد ۲ — ضمیمه ۸ (نحوه تبدیل برنامه S5 به S7: ص ۴۶۲ تا ۴۶۷)`,
+        level: `advanced`,
+        levelLabel: `پیشرفته`,
+        sourceStatus: `گام‌های ۲ تا ۱۱ کامل موجود`,
+        title: `ضمیمه ۸: فرآیند دو مرحله‌ای تبدیل برنامه STEP 5 به STEP 7`,
+        shortSummary: `آشنایی گام‌به‌گام با ابزار تبدیل فایل ST.S5D، تولید فایل‌های AWL و SEQ، ایمپورت در پوشه Source و کامپایل نهایی.`,
+        goal: `یادگیری روند عملی تبدیل پروژه‌های قدیمی S5 به پروژه قابل اجرا در STEP 7 و تشخیص نقش فایل‌های ST.S5D، XR.INI، AWL و SEQ و تفاوت Error با Warning در کامپایل.`,
+        explanation: [
+          `برای مهاجرت برنامه‌های قدیمی S5 به PLCهای S7، نرم‌افزار مبدل این کار را در دو مرحله (1st Run و 2nd Run) انجام می‌دهد. پس از اجرای برنامه مبدل (گام ۱ که عنوان برنامه در برش ابتدایی افتاده است)، از منوی File > Open فایل با پسوند ST.S5D باز می‌شود و برنامه همراه آن فایل XR.INI را نیز شناسایی کرده و مسیر پروژه جدید S7 را مشخص می‌کند.`,
+          `در مرحله اول (1st Run)، مبدل ابتدا برنامه را به S5 Source و سپس به STL Source تبدیل می‌کند؛ خروجی این مرحله یک فایل با پسوند AWL و دو فایل با پسوند SEQ است. بلاک‌های PB و SB مربوط به Step 5 در این تبدیل به FC در Step 7 تغییر نوع می‌دهند.`,
+          `سپس در SIMATIC Manager یک پروژه جدید ساخته و از پوشه Source منوی Insert > External Source فایل AWL را وارد می‌کنیم. چون فایل Source مستقیماً قابل دانلود به PLC نیست، آن را باز کرده و با File > Compile مرحله دوم (2nd Run) را اجرا می‌کنیم.`,
+          `در حین کامپایل، پیام‌های Warning مانع تبدیل نمی‌شوند، اما تا زمانی که Error وجود دارد بلاک‌ها ساخته نمی‌شوند. با کلیک روی هر Error نشانگر دقیقاً به سطر مشکل می‌پرد تا پس از رفع خطا و کامپایل مجدد، بلاک‌ها در پوشه Blocks ایجاد شوند و اصلاحات دستی نهایی انجام گیرد.`
+        ],
+        industrialExample: `در نوسازی یک خط قدیمی با PLC S5، تکنسین فایل پروژه (ST.S5D) و فایل اطلاعات متقاطع (XR.INI) را وارد مبدل می‌کند. پس از ساخت فایل AWL و وارد کردن آن به پوشه Source در SIMATIC Manager، در مرحله Compile متوجه دو Error می‌شود؛ با کلیک روی خطاها به سطرهای معادل‌نشده می‌پرد، آن‌ها را اصلاح می‌کند و نهایتاً بلاک‌های FC و DB در پوشه Blocks ساخته می‌شوند.`,
+        codeBlocks: [
+          {
+            lang: `گردش کار تبدیل S5 -> S7 (ضمیمه ۸ جلد ۲)`,
+            code: `Input  : <filename>ST.S5D  +  <filename>XR.INI
+1st Run: S5 Source -> STL Source  =>  Output: *.AWL + 2x *.SEQ
+         (Step5 PB, SB  --->  Step7 FC)
+Import : SIMATIC Manager -> Sources -> Insert > External Source (*.AWL)
+2nd Run: Open Source -> File > Compile
+         [Warning: بلاک ساخته می‌شود | Error: مانع ساخت بلاک]
+Result : Generated Blocks in "Blocks" folder -> Manual final check`
+          }
+        ],
+        missingNote: `نام دقیق ابزار اجرایی در گام ۱ و جدول کدهای خطای انتهای ضمیمه ۸ (و کل متن ضمیمه ۹ ایجاد STL Source) در گزیده منبع موجود نیست.`,
+        commonErrors: [
+          `تلاش برای دانلود مستقیم فایل AWL از پوشه Source به PLC قبل از اجرای Compile.`,
+          `نادیده گرفتن Errorهای مرحله 1st Run یا 2nd Run (برخلاف Warningها، با وجود Error هیچ بلاکی تولید نمی‌شود).`,
+          `در دسترس نبودن فایل XR.INI در کنار فایل ST.S5D هنگام باز کردن پروژه در مبدل.`
+        ],
+        summary: [
+          `تبدیل S5 به S7 در دو مرحله انجام می‌شود: ۱) تولید AWL و دو فایل SEQ در مبدل (1st Run) و ۲) کامپایل فایل AWL در پوشه Source پروژه STEP 7 (2nd Run).`,
+          `بلاک‌های PB و SB در STEP 7 به FC تبدیل می‌شوند و پس از رفع Errorها، اصلاحات دستی روی بلاک‌های ساخته‌شده انجام می‌گیرد.`
+        ],
+        labType: `s5_s7_wizard`,
+        quiz: [
+          {
+            q: `فایل تبدیل‌شده STEP 7 در پایان مرحله اول (1st Run) با چه پسوندی ایجاد می‌شود؟`,
+            options: [`.S5D`, `.AWL (همراه با ۲ فایل .SEQ)`, `.SCL`, `.OB1`],
+            answer: 1,
+            explain: `طبق گام ۷ ضمیمه ۸ جلد ۲، فایل تبدیل‌شده S7 با پسوند AWL و همراه آن ۲ فایل با پسوند SEQ به وجود می‌آید.`
+          },
+          {
+            q: `بلاک‌های PB و SB مربوط به Step 5 پس از تبدیل در Step 7 به چه بلاکی تبدیل می‌شوند؟`,
+            options: [`OB`, `DB`, `FC`, `SFB`],
+            answer: 2,
+            explain: `طبق گام ۴ ضمیمه ۸، بلاک‌های PB و SB مربوط به Step 5 در Step 7 به FC تبدیل می‌شوند.`
+          },
+          {
+            q: `کدام یک مانع تبدیل فایل Source به بلاک در مرحله Compile (2nd Run) می‌شود؟`,
+            options: [`Warningها`, `Errorها`, `فایل‌های SEQ`, `هر دو مانع می‌شوند`],
+            answer: 1,
+            explain: `طبق گام ۱۰ ضمیمه ۸، Warningها مانع تبدیل نیستند ولی با وجود Error برنامه قابل تبدیل به بلاک نیست.`
+          },
+          {
+            q: `آیا می‌توان فایل AWL داخل پوشه Source را مستقیماً به PLC دانلود کرد؟`,
+            options: [`بله، مستقیم دانلود می‌شود`, `خیر، ابتدا باید باز شده و Compile شود تا بلاک‌ها ساخته شوند`, `فقط با S7-PLCSIM`, `فقط به CPU1`],
+            answer: 1,
+            explain: `طبق گام ۹ ضمیمه ۸، فایل Source قابل انتقال به PLC نیست و قبل از آن باید در ویرایشگر باز شده و Compile شود.`
+          },
+          {
+            q: `در گام ۲ و ۳ ضمیمه ۸، در کنار فایل ST.S5D کدام فایل دیگر توسط مبدل شناسایی می‌شود؟`,
+            options: [`XR.INI`, `DB1.AWL`, `S7GRAPH.INI`, `EPROM.BIN`],
+            answer: 0,
+            explain: `طبق گام ۳ ضمیمه ۸، برنامه علاوه بر فایل ST.S5D فایل XR.INI را نیز شناسایی می‌کند.`
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // DATA: GLOSSARY & QUICK REFERENCE (100% GROUNDED)
+    // =========================================================================
+    const GLOSSARY = [
+      { term: `OB1`, cat: `بلاک‌ها و OB`, ref: `جلد ۱، بخش ج`, desc: `بلاک سازمان‌دهی اصلی با اولویت ۱ که چرخه اسکن مداوم برنامه کاربر (Main program scan) در آن اجرا می‌شود.` },
+      { term: `OB10 – OB17`, cat: `بلاک‌ها و OB`, ref: `جلد ۱، بخش ج`, desc: `وقفه‌های زمان روز (Time-of-day interrupts) با اولویت ۲.` },
+      { term: `OB20 – OB23`, cat: `بلاک‌ها و OB`, ref: `جلد ۱، بخش ج`, desc: `وقفه‌های تأخیری (Time-delay interrupts) با اولویت ۳ تا ۶.` },
+      { term: `OB30 – OB38`, cat: `بلاک‌ها و OB`, ref: `جلد ۱، بخش ج · جلد ۲، فصل ۱۵`, desc: `وقفه‌های چرخه‌ای منظم (Cyclic interrupts) با اولویت ۷ تا ۱۵؛ به طور ویژه OB35 در افزونگی نرم‌افزاری نیز کاربرد دارد.` },
+      { term: `OB40 – OB47`, cat: `بلاک‌ها و OB`, ref: `جلد ۱، بخش ج`, desc: `وقفه‌های سخت‌افزاری (Hardware interrupts) با اولویت ۱۶ تا ۲۳.` },
+      { term: `OB70 / OB72`, cat: `بلاک‌ها و OB`, ref: `جلد ۱، بخش ج · جلد ۲، فصل ۱۶`, desc: `وقفه‌های خطای افزونگی (Redundancy errors) با اولویت ۲۵ و ۲۸؛ دانلود آن‌ها در S7-400H برای جلوگیری از توقف CPU الزامی است.` },
+      { term: `OB80, OB82 – OB87`, cat: `بلاک‌ها و OB`, ref: `جلد ۱، بخش ج`, desc: `وقفه‌های خطاهای غیرهمگام (Asynchronous errors) با اولویت ۲۶.` },
+      { term: `OB100 – OB102`, cat: `بلاک‌ها و OB`, ref: `جلد ۱، بخش ج · جلد ۲، ضمیمه ۷`, desc: `وقفه‌های راه‌اندازی (Startup) با اولویت ۲۷؛ برای تنظیم مقادیر اولیه پیش‌فرض پیش از اسکن اصلی به کار می‌روند.` },
+      { term: `OB121 / OB122`, cat: `خطا و عیب‌یابی`, ref: `جلد ۱، بخش ج · جلد ۲، فصل ۱۲`, desc: `وقفه‌های خطای سنکرون: OB121 برای خطای برنامه‌نویسی و OB122 برای خطای دسترسی به آدرس.` },
+      { term: `FB / FC / DB / UDT`, cat: `بلاک‌ها و OB`, ref: `جلد ۲، فصل ۱۳`, desc: `انواع بلاک‌های برنامه: Function Block، Function، Data Block و Shared Data Type که همگی در S7-SCL قابل تعریف‌اند.` },
+      { term: `S7-SCL`, cat: `ابزارها و زبان‌ها`, ref: `جلد ۱، بخش الف · جلد ۲، فصل ۱۳`, desc: `Structured Control Language؛ زبان سطح بالا و شبه‌پاسکال مطابق استاندارد ST از IEC 1131-3 برای محاسبات پیچیده.` },
+      { term: `S7-GRAPH`, cat: `ابزارها و زبان‌ها`, ref: `جلد ۱، بخش الف · جلد ۲، فصل ۱۴`, desc: `ابزار گرافیکی کنترل ترتیبی مطابق SFC از استاندارد IEC 1131-3 که منحصراً روی بلاک FB پیاده می‌شود.` },
+      { term: `S7-PLCSIM`, cat: `ابزارها و زبان‌ها`, ref: `جلد ۱، بخش الف`, desc: `شبیه‌ساز نرم‌افزاری PLC درون بسته STEP 7 Professional برای تست برنامه بدون سخت‌افزار.` },
+      { term: `S7-PDIAG`, cat: `ابزارها و زبان‌ها`, ref: `جلد ۱، بخش الف`, desc: `ابزار عیب‌یابی فرآیند (Diagnostic) برای S7-300 (از CPU314 به بالا) و S7-400.` },
+      { term: `CFC`, cat: `ابزارها و زبان‌ها`, ref: `جلد ۱، بخش الف · جلد ۲، فصل ۱۷`, desc: `ابزار گرافیکی اتصال بلاک‌ها برای S7-300 و S7-400 به ویژه در سیستم‌های F/H.` },
+      { term: `TeleService / DOCPRO`, cat: `ابزارها و زبان‌ها`, ref: `جلد ۱، بخش الف`, desc: `TeleService برای ارتباط راه دور (Remote) با PLC و DOCPRO برای مستندسازی و نقشه‌های Wiring.` },
+      { term: `Status Word (CC1, CC0, OV, OS)`, cat: `محاسبات و حافظه`, ref: `جلد ۱، بخش د`, desc: `بیت‌های کلمه وضعیت که در دستورات + و +D وضعیت علامت نتیجه و سرریز (OV لحظه‌ای و OS ثبت‌شده) را نشان می‌دهند.` },
+      { term: `ACCU1 / ACCU2`, cat: `محاسبات و حافظه`, ref: `جلد ۱، بخش د`, desc: `آکومولاتورهای داخلی CPU؛ در +D و -D مقدار اول در ACCU2 و مقدار دوم در ACCU1 قرار گرفته و حاصل در ACCU1 می‌نشیند.` },
+      { term: `Underrange / Underflow`, cat: `محاسبات و حافظه`, ref: `جلد ۱، بخش ب`, desc: `در جدول آنالوگ S7، محدوده Underrange از -1 (FFFFH) تا -4864 (ED00H) و Underflow برابر با -32768 (8000H) است.` },
+      { term: `A / E / O (S5 Analog)`, cat: `محاسبات و حافظه`, ref: `جلد ۱، بخش ب`, desc: `سه بیت کم‌ارزش کلمه آنالوگ در S5: بیت ۲ اعتبار (Activity)، بیت ۱ خطای قطع سیم (Error/Wire Break) و بیت ۰ سرریز (Overflow).` },
+      { term: `Ret_Val`, cat: `خطا و عیب‌یابی`, ref: `جلد ۲، فصل ۱۲`, desc: `خروجی مشترک تمام System Functionها برای بازگرداندن کد صحت اجرا یا نوع خطا.` },
+      { term: `SFC2 (SET_RTM)`, cat: `بلاک‌ها و OB`, ref: `جلد ۲، فصل ۱۲`, desc: `تنظیم زمان‌سنج کارکرد داخلی CPU (حداکثر ۸ عدد ۰..۷، ۱۶ بیتی تا ۳۲٬۷۶۷ ساعت) جهت نگهداری و تعمیرات.` },
+      { term: `SFC36 (MSK_FLT)`, cat: `خطا و عیب‌یابی`, ref: `جلد ۲، فصل ۱۲`, desc: `فیلتر کردن خطاهای سنکرون با الگوی ۳۲ بیتی جهت جلوگیری از فراخوانی OB12x و توقف CPU.` },
+      { term: `SFB29 / SFB44 / SFB48`, cat: `بلاک‌ها و OB`, ref: `جلد ۲، فصل ۱۲ و ضمیمه ۷`, desc: `توابع سیستم مجتمع در CPUهای Compact: شمارش پالس سخت‌افزاری (SFB29)، موقعیت‌یابی آنالوگ (SFB44) و اندازه‌گیری سرعت شافت (SFB48).` },
+      { term: `Interlock & Supervision`, cat: `ابزارها و زبان‌ها`, ref: `جلد ۲، فصل ۱۴`, desc: `بخش‌های نظارتی و قفل ایمنی هر Step در S7-Graph؛ اینترلاک بر خلاف Transition می‌تواند شرط اجرای دستورات Action باشد.` },
+      { term: `S1 / S0 / V1 / L0 / A1 / R1`, cat: `ابزارها و زبان‌ها`, ref: `جلد ۲، فصل ۱۴ (جدول ۷-۱۴)`, desc: `رویدادهای دستورات S7-Graph به ترتیب: ورود به Step، خروج از Step، خطای Supervision، وقوع Interlock، تایید پیام و Register شدن.` },
+      { term: `HALT_SQ / HALT_TM / ZERO_OP`, cat: `ابزارها و زبان‌ها`, ref: `جلد ۲، فصل ۱۴`, desc: `ورودی‌های کنترلی FB در حالت Maximum برای تعلیق توالی، تعلیق دستورات زمانی و صفر کردن خروجی‌ها.` },
+      { term: `FB101 (SWR)`, cat: `افزونگی و ایمنی`, ref: `جلد ۲، فصل ۱۵`, desc: `بلاک اصلی افزونگی نرم‌افزاری که در ابتدا (TRUE) و انتهای (FALSE) OB1/OB35 صدا زده شده و پرش Standby را هدایت می‌کند.` },
+      { term: `IEC Timers & Counters`, cat: `افزونگی و ایمنی`, ref: `جلد ۲، فصل ۱۵`, desc: `تنها نوع مجاز تایمر و شمارنده در بخش افزونه برنامه افزونگی نرم‌افزاری (زیرا نوع S7 قابل انتقال نیست).` },
+      { term: `S7-400H & Redundant I/O`, cat: `افزونگی و ایمنی`, ref: `جلد ۲، فصل ۱۶`, desc: `سیستم افزونگی سخت‌افزاری با دو CPU هماهنگ (رَک‌های زوج به CPU0 و فرد به CPU1) و پشتیبانی از Substitute Value در خطای دوگانه.` },
+      { term: `MDT & Diagnostic Coverage`, cat: `افزونگی و ایمنی`, ref: `جلد ۲، فصل ۱۶`, desc: `زمان توقف میانگین (۴۵ دقیقه شناسایی + ۴ ساعت تعمیر در S7-400H) و پوشش خطا حدود ۹۵٪.` },
+      { term: `S7-400F / FH`, cat: `افزونگی و ایمنی`, ref: `جلد ۲، فصل ۱۷`, desc: `سیستم‌های ایمن Fail Safe و مقاوم در برابر خطا؛ تغییر Online مقادیر I/O بلاک‌های F باعث توقف CPU می‌شود.` },
+      { term: `ST.S5D / XR.INI / AWL / SEQ`, cat: `ابزارها و زبان‌ها`, ref: `جلد ۲، ضمیمه ۸`, desc: `فایل‌های ورودی و خروجی دو مرحله تبدیل برنامه Step 5 به Step 7 پیش از Compile در پوشه Source.` }
+    ];
+
+    // =========================================================================
+    // STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    let appState = {
+      activeLessonId: `v1_tools`,
+      levelFilter: `all`,
+      completedLessons: [],
+      quizAnswers: {} // { "lessonId_qIdx": chosenOptionIdx }
+    };
+
+    let currentLabState = {
+      analogMode: `S7`,
+      analogPreset: `normal`,
+      aluOp: `+I`,
+      aluVal1: 1200,
+      aluVal2: 2589,
+      drillStep: 0,
+      graphEventFilter: `all`,
+      swrMode: `master`,
+      hMode: `ok`,
+      hTestCycle: 90,
+      hRepairHours: 4,
+      safetyAction: `idle`,
+      s5Stage: 0
+    };
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Fallback silently if shim unavailable
+      }
+    }
+
+    async function loadState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const loaded = await window.notebookAppApi.getAppState();
+          if (loaded && typeof loaded === `object`) {
+            if (loaded.activeLessonId && LESSONS.some(l => l.id === loaded.activeLessonId)) {
+              appState.activeLessonId = loaded.activeLessonId;
+            }
+            if (loaded.levelFilter) appState.levelFilter = loaded.levelFilter;
+            if (Array.isArray(loaded.completedLessons)) appState.completedLessons = loaded.completedLessons;
+            if (loaded.quizAnswers && typeof loaded.quizAnswers === `object`) appState.quizAnswers = loaded.quizAnswers;
+          }
+        }
+      } catch (e) {
+        // Ignore load errors
+      }
+    }
+
+    // =========================================================================
+    // KPI & NAVIGATION RENDERING
+    // =========================================================================
+    function updateKPIs() {
+      const kpiLessons = document.getElementById(`kpi-lessons`);
+      if (kpiLessons) {
+        kpiLessons.textContent = `${appState.completedLessons.length} / ${LESSONS.length}`;
+      }
+
+      let totalQuestions = 0;
+      let correctCount = 0;
+      LESSONS.forEach(lesson => {
+        lesson.quiz.forEach((q, idx) => {
+          totalQuestions += 1;
+          const key = `${lesson.id}_${idx}`;
+          if (appState.quizAnswers[key] === q.answer) {
+            correctCount += 1;
+          }
+        });
+      });
+
+      const kpiQuiz = document.getElementById(`kpi-quiz`);
+      if (kpiQuiz) {
+        kpiQuiz.textContent = `${correctCount} / ${totalQuestions}`;
+      }
+
+      const kpiGlossary = document.getElementById(`kpi-glossary-count`);
+      if (kpiGlossary) {
+        kpiGlossary.textContent = String(GLOSSARY.length);
+      }
+    }
+
+    function setLevelFilter(level) {
+      appState.levelFilter = level;
+      [`all`, `beginner`, `intermediate`, `advanced`].forEach(lvl => {
+        const btn = document.getElementById(`filter-${lvl}`);
+        if (btn) btn.classList.toggle(`is-active`, lvl === level);
+      });
+      renderLearningPath();
+      renderSidebar();
+      saveState();
+    }
+
+    function renderLearningPath() {
+      const grid = document.getElementById(`learning-path-grid`);
+      if (!grid) return;
+
+      const filtered = appState.levelFilter === `all`
+        ? LESSONS
+        : LESSONS.filter(l => l.level === appState.levelFilter);
+
+      grid.innerHTML = filtered.map(lesson => {
+        const isDone = appState.completedLessons.includes(lesson.id);
+        const isSelected = appState.activeLessonId === lesson.id;
+        const levelChipClass = lesson.level === `beginner`
+          ? `chip-cyan`
+          : (lesson.level === `intermediate` ? `chip-sage` : `chip-amber`);
+
+        let quizScore = 0;
+        let answered = 0;
+        lesson.quiz.forEach((q, idx) => {
+          const k = `${lesson.id}_${idx}`;
+          if (typeof appState.quizAnswers[k] === `number`) {
+            answered += 1;
+            if (appState.quizAnswers[k] === q.answer) quizScore += 1;
+          }
+        });
+
+        return `
+          <button type="button" class="lesson-card-btn ${isSelected ? `is-selected` : ``}" onclick="selectLesson('${lesson.id}', true)">
+            <div class="lesson-card-top">
+              <span class="chip ${levelChipClass}">${lesson.levelLabel} · ${lesson.volume}</span>
+              ${isDone
+                ? `<span class="chip chip-sage">تکمیل‌شده</span>`
+                : `<span class="chip">${lesson.sourceStatus}</span>`}
+            </div>
+            <strong style="font-size:1.02rem; line-height:1.45;">${lesson.title}</strong>
+            <span class="muted-text" style="font-size:0.88rem;">${lesson.shortSummary}</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; width:100%; margin-top:auto; padding-top:var(--space-xs); font-size:0.8rem;" class="muted-text">
+              <span>${lesson.chapterRef}</span>
+              <span>آزمون: ${answered > 0 ? `${quizScore}/5` : `۰/۵`}</span>
+            </div>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderSidebar() {
+      const list = document.getElementById(`lesson-sidebar-list`);
+      const countChip = document.getElementById(`sidebar-count-chip`);
+      if (!list) return;
+
+      const filtered = appState.levelFilter === `all`
+        ? LESSONS
+        : LESSONS.filter(l => l.level === appState.levelFilter);
+
+      if (countChip) countChip.textContent = `${filtered.length} درس`;
+
+      list.innerHTML = filtered.map(lesson => {
+        const isActive = appState.activeLessonId === lesson.id;
+        const isDone = appState.completedLessons.includes(lesson.id);
+        return `
+          <button type="button" class="sidebar-item ${isActive ? `is-active` : ``}" onclick="selectLesson('${lesson.id}', false)">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+              <span style="font-size:0.75rem; color:var(--primary); font-weight:600;">${lesson.volume} · ${lesson.levelLabel}</span>
+              ${isDone ? `<span class="chip chip-sage" style="padding:0 0.4rem;">تکمیل</span>` : ``}
+            </div>
+            <span style="font-weight:600; font-size:0.9rem; line-height:1.35;">${lesson.title}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function selectLesson(lessonId, shouldScroll) {
+      if (!LESSONS.some(l => l.id === lessonId)) return;
+      appState.activeLessonId = lessonId;
+      renderLearningPath();
+      renderSidebar();
+      renderActiveLesson();
+      saveState();
+      if (shouldScroll) {
+        const ws = document.getElementById(`workspace-section`);
+        if (ws) ws.scrollIntoView({ behavior: `smooth` });
+      }
+    }
+
+    function toggleLessonComplete(lessonId) {
+      const idx = appState.completedLessons.indexOf(lessonId);
+      if (idx === -1) {
+        appState.completedLessons.push(lessonId);
+      } else {
+        appState.completedLessons.splice(idx, 1);
+      }
+      updateKPIs();
+      renderLearningPath();
+      renderSidebar();
+      renderActiveLesson();
+      saveState();
+    }
+
+    // =========================================================================
+    // INTERACTIVE LABS (STRICTLY GROUNDED IN SOURCE FACTS)
+    // =========================================================================
+    function renderLabMarkup(lesson) {
+      if (lesson.labType === `analog_bits`) {
+        const isS7 = currentLabState.analogMode === `S7`;
+        const presets = {
+          normal: { val: `0`, hex: `0 H`, label: `مقدار صفر / پایه (4.000 در جدول)`, chip: `chip-sage` },
+          underrangeStart: { val: `-1`, hex: `FFFFH`, label: `ابتدای Underrange (3.9995 در جدول)`, chip: `chip-amber` },
+          underrangeEnd: { val: `-4864`, hex: `ED00H`, label: `انتهای Underrange (1.1852 در جدول)`, chip: `chip-amber` },
+          underflow: { val: `-32768`, hex: `8000 Hex`, label: `ناحیه Underflow (< 1.1852 در جدول)`, chip: `chip-error` }
+        };
+        const p = presets[currentLabState.analogPreset] || presets.normal;
+
+        const bits = [];
+        for (let b = 15; b >= 0; b--) {
+          let label = ``;
+          let cls = ``;
+          if (isS7) {
+            label = b === 15 ? `VZ` : `2^${b}`;
+            cls = b === 15 ? `is-flag` : `is-active`;
+          } else {
+            if (b === 15) { label = `PS`; cls = `is-flag`; }
+            else if (b >= 3) { label = `2^${b - 3}`; cls = `is-active`; }
+            else if (b === 2) { label = `A`; cls = `is-error`; }
+            else if (b === 1) { label = `E`; cls = `is-error`; }
+            else { label = `O`; cls = `is-error`; }
+          }
+          bits.push(`
+            <div class="bit-cell ${cls}">
+              <span style="color:var(--on-surface-variant); font-size:0.7rem;">Bit ${b}</span>
+              <strong>${label}</strong>
+            </div>
+          `);
+        }
+
+        return `
+          <div class="lab-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+              <h3 class="subhead-title">آزمایشگاه تعاملی: نقشه ۱۶ بیتی S5 / S7 و جدول Underrange</h3>
+              <div class="filter-row">
+                <button type="button" class="btn ${isS7 ? `is-active` : ``}" onclick="setAnalogMode('S7')">ساختار S7</button>
+                <button type="button" class="btn ${!isS7 ? `is-active` : ``}" onclick="setAnalogMode('S5')">ساختار S5</button>
+              </div>
+            </div>
+            <div class="bit-strip">${bits.join(``)}</div>
+            <p class="muted-text" style="margin:0; font-size:0.88rem;">
+              ${isS7
+                ? `در S7 بیت ۱۵ علامت (VZ) است و ۱۴ بیت دیگر دقت عددی را می‌سازند.`
+                : `در S5 بیت‌های ۲ (A: اعتبار)، ۱ (E: خطای قطع سیم) و ۰ (O: سرریز) جای ۳ بیت کم‌ارزش را می‌گیرند و دقت عددی به ۱۲ بیت (2^11 تا 2^0) کاهش می‌یابد.`}
+            </p>
+            <div style="border-top:var(--hairline); padding-top:var(--space-md); display:flex; flex-direction:column; gap:var(--space-sm);">
+              <span class="field-label">بررسی نقاط جدول رنج آنالوگ S7 (جلد ۱ — واحد فیزیکی در گزیده برش خورده است):</span>
+              <div class="filter-row">
+                <button type="button" class="btn ${currentLabState.analogPreset === `normal` ? `is-active` : ``}" onclick="setAnalogPreset('normal')">نقطه 4.000 (0 H)</button>
+                <button type="button" class="btn ${currentLabState.analogPreset === `underrangeStart` ? `is-active` : ``}" onclick="setAnalogPreset('underrangeStart')">3.9995 (-1)</button>
+                <button type="button" class="btn ${currentLabState.analogPreset === `underrangeEnd` ? `is-active` : ``}" onclick="setAnalogPreset('underrangeEnd')">1.1852 (-4864)</button>
+                <button type="button" class="btn ${currentLabState.analogPreset === `underflow` ? `is-active` : ``}" onclick="setAnalogPreset('underflow')">&lt; 1.1852 (-32768)</button>
+              </div>
+              <div class="well" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+                <span>وضعیت فعلی: <span class="chip ${p.chip}">${p.label}</span></span>
+                <span>مقدار دسیمال: <span class="code-inline">${p.val}</span> · هگزادسیمال: <span class="code-inline">${p.hex}</span></span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (lesson.labType === `ob_lookup`) {
+        const obs = [
+          { ob: `OB1`, prio: `1`, role: `Main program scan (اسکن اصلی برنامه)` },
+          { ob: `OB10 – OB17`, prio: `2`, role: `Time-of-day interrupts (وقفه‌های ساعت روز)` },
+          { ob: `OB20 – OB23`, prio: `3 – 6`, role: `Time-delay interrupts (وقفه‌های تأخیری)` },
+          { ob: `OB30 – OB38`, prio: `7 – 15`, role: `Cyclic interrupts (وقفه‌های چرخه‌ای منظم)` },
+          { ob: `OB40 – OB47`, prio: `16 – 23`, role: `Hardware interrupts (وقفه‌های سخت‌افزاری)` },
+          { ob: `OB60`, prio: `25`, role: `Multicomputing interrupt (وقفه چندپردازشی)` },
+          { ob: `OB70, OB72`, prio: `25, 28`, role: `Redundancy errors (خطاهای افزونگی)` },
+          { ob: `OB80, OB82 – OB87`, prio: `26`, role: `Asynchronous errors (خطاهای غیرهمگام)` },
+          { ob: `OB100 – OB102`, prio: `27`, role: `Startup (راه‌اندازی اولیه PLC)` },
+          { ob: `OB90`, prio: `29`, role: `Background cycle (چرخه پس‌زمینه)` },
+          { ob: `OB121, OB122`, prio: `در گزیده ناموجود`, role: `Synchronous errors (خطای برنامه‌نویسی و دسترسی آدرس)` }
+        ];
+        return `
+          <div class="lab-panel">
+            <h3 class="subhead-title">جدول مرجع اولویت Organization Blockها (مستخرج از جلد ۱)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>شماره OB</th>
+                    <th>اولویت (Priority)</th>
+                    <th>کاربرد در سیستم‌عامل STEP 7</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${obs.map(item => `
+                    <tr>
+                      <td><span class="code-inline">${item.ob}</span></td>
+                      <td><span class="mono-ltr">${item.prio}</span></td>
+                      <td>${item.role}</td>
+                    </tr>
+                  `).join(``)}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      if (lesson.labType === `alu_status`) {
+        const op = currentLabState.aluOp;
+        const v1 = Number(currentLabState.aluVal1) || 0;
+        const v2 = Number(currentLabState.aluVal2) || 0;
+        let rawRes = 0;
+        let isOverflow = false;
+        let truncatedRes = 0;
+
+        if (op === `+I`) {
+          rawRes = v1 + v2;
+          isOverflow = rawRes > 32767 || rawRes < -32768;
+          const wrapped = ((rawRes + 32768) % 65536 + 65536) % 65536 - 32768;
+          truncatedRes = isOverflow ? wrapped : rawRes;
+        } else if (op === `+D`) {
+          rawRes = v1 + v2;
+          isOverflow = rawRes > 2147483647 || rawRes < -2147483648;
+          truncatedRes = rawRes;
+        } else {
+          rawRes = v1 - v2;
+          isOverflow = rawRes > 2147483647 || rawRes < -2147483648;
+          truncatedRes = rawRes;
+        }
+
+        const cc1 = truncatedRes > 0 ? 1 : 0;
+        const cc0 = truncatedRes < 0 ? 1 : 0;
+        const ov = isOverflow ? 1 : 0;
+        const os = isOverflow ? 1 : 0;
+
+        const swBits = [
+          { name: `BR`, val: `-`, flag: false },
+          { name: `CC1`, val: String(cc1), flag: true, active: cc1 === 1 },
+          { name: `CC0`, val: String(cc0), flag: true, active: cc0 === 1 },
+          { name: `OV`, val: String(ov), flag: true, err: ov === 1 },
+          { name: `OS`, val: String(os), flag: true, err: os === 1 },
+          { name: `OR`, val: `-`, flag: false },
+          { name: `STA`, val: `-`, flag: false },
+          { name: `RLO`, val: `-`, flag: false },
+          { name: `/FC`, val: `-`, flag: false }
+        ];
+
+        const stlPreview = op === `+I`
+          ? `L  MW0        // ${v1}\n+  ${v2}\nT  MW10       // ${truncatedRes}`
+          : `L  MD0        // ${v1}\nL  MD4        // ${v2}\n${op}\nT  MD10       // ${truncatedRes}`;
+
+        return `
+          <div class="lab-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+              <h3 class="subhead-title">آزمایشگاه محاسبات ACCU و Status Word (جلد ۱)</h3>
+              <div class="filter-row">
+                <button type="button" class="btn ${op === `+I` ? `is-active` : ``}" onclick="setAluOp('+I')">جمع ثابت ۱۶ بیتی (+)</button>
+                <button type="button" class="btn ${op === `+D` ? `is-active` : ``}" onclick="setAluOp('+D')">جمع ۳۲ بیتی (+D)</button>
+                <button type="button" class="btn ${op === `-D` ? `is-active` : ``}" onclick="setAluOp('-D')">تفریق ۳۲ بیتی (-D)</button>
+              </div>
+            </div>
+
+            <div class="calc-controls">
+              <div class="field-group" style="min-width:170px;">
+                <label class="field-label" for="alu-v1">${op === `+I` ? `مقدار MW0` : `مقدار اول MD0 (ACCU2)`}</label>
+                <input id="alu-v1" class="text-input mono-ltr" type="number" value="${v1}" oninput="updateAluVal(1, this.value)">
+              </div>
+              <div class="field-group" style="min-width:170px;">
+                <label class="field-label" for="alu-v2">${op === `+I` ? `عدد ثابت جمع` : `مقدار دوم MD4 (ACCU1)`}</label>
+                <input id="alu-v2" class="text-input mono-ltr" type="number" value="${v2}" oninput="updateAluVal(2, this.value)">
+              </div>
+              <button type="button" class="btn btn-ghost" onclick="triggerAluOverflowTest()">تست سرریز (31000 + 2589)</button>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-panel-head">
+                <span class="field-label">شبیه‌سازی زنده STL</span>
+                <span class="chip ${isOverflow ? `chip-error` : `chip-sage`}">${isOverflow ? `خطای سرریز (Overflow)` : `در محدوده مجاز`}</span>
+              </div>
+              <pre class="code-pre">${stlPreview}</pre>
+            </div>
+
+            <div>
+              <span class="field-label" style="display:block; margin-bottom:var(--space-xs);">وضعیت رجیستر Status Word (تغییر فقط در CC1, CC0, OV, OS):</span>
+              <div class="bit-strip">
+                ${swBits.map(b => `
+                  <div class="bit-cell ${b.err ? `is-error` : (b.active ? `is-active` : (b.flag ? `is-flag` : ``))}">
+                    <span style="font-size:0.72rem; color:var(--on-surface-variant);">${b.name}</span>
+                    <strong>${b.val}</strong>
+                  </div>
+                `).join(``)}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (lesson.labType === `rtm_sim`) {
+        return `
+          <div class="lab-panel">
+            <h3 class="subhead-title">مرجع خطاهای سنکرون و ظرفیت زمان‌سنج RTM (فصل ۱۲ جلد ۲)</h3>
+            <div class="lesson-blocks-grid">
+              <div class="well">
+                <strong style="display:block; margin-bottom:var(--space-xs);">دسته ۱ خطاهای سنکرون -> <span class="code-inline">OB121</span></strong>
+                <span class="muted-text" style="font-size:0.88rem;">خطاهای برنامه‌نویسی؛ با یک کردن بیت متناظر در کلمه ۳۲ بیتی ورودی <span class="code-inline">SFC36 (MSK_FLT)</span> فیلتر می‌شوند.</span>
+              </div>
+              <div class="well">
+                <strong style="display:block; margin-bottom:var(--space-xs);">دسته ۲ خطاهای سنکرون -> <span class="code-inline">OB122</span></strong>
+                <span class="muted-text" style="font-size:0.88rem;">خطاهای دسترسی به آدرس‌ها؛ در صورت فیلتر شدن یا نبود OB122 با حضور SFC36، CPU متوقف نمی‌شود ولی پیام در Diagnostic Buffer ثبت می‌گردد.</span>
+              </div>
+            </div>
+            <div class="well" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+              <span>ظرفیت مجاز زمان‌سنج سخت‌افزاری <span class="code-inline">SFC2 (SET_RTM)</span>:</span>
+              <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap;">
+                <span class="chip chip-cyan">RTM 0..7 (حداکثر ۸ دستگاه)</span>
+                <span class="chip chip-sage">۱۶ بیتی · سقف ۳۲٬۷۶۷ ساعت</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (lesson.labType === `scl_builder`) {
+        return `
+          <div class="lab-panel">
+            <h3 class="subhead-title">مرجع ۵ ساختار بلاک و آدرس‌های قابل دسترس در S7-SCL (فصل ۱۳)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>نوع بلاک</th>
+                    <th>مخفف</th>
+                    <th>ساختار Syntax در S7-SCL</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Function block</td><td><span class="code-inline">FB</span></td><td><span class="code-inline">FUNCTION_BLOCK fb_name ... END_FUNCTION_BLOCK</span></td></tr>
+                  <tr><td>Function</td><td><span class="code-inline">FC</span></td><td><span class="code-inline">FUNCTION fc_name : function type ... END_FUNCTION</span></td></tr>
+                  <tr><td>Organization block</td><td><span class="code-inline">OB</span></td><td><span class="code-inline">ORGANIZATION_BLOCK ob_name ... END_ORGANIZATION_BLOCK</span></td></tr>
+                  <tr><td>Data block</td><td><span class="code-inline">DB</span></td><td><span class="code-inline">DATA_BLOCK db_name ... END_DATA_BLOCK</span></td></tr>
+                  <tr><td>Shared data type</td><td><span class="code-inline">UDT</span></td><td><span class="code-inline">TYPE udt_name ... END_TYPE</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      if (lesson.labType === `graph_drill`) {
+        const steps = [
+          { n: 1, title: `۱. روشن شدن سیستم`, trans: `تایید استارت -> ورود به کلمپ`, desc: `توالی آماده به کار می‌شود و تا برقراری شرط Transition اول منتظر می‌ماند.` },
+          { n: 2, title: `۲. کلمپ شدن قطعه کار`, trans: `تایید سنسور کلمپ`, desc: `قطعه کار برای سوراخ‌کاری محکم بسته می‌شود تا در مراحل بعد تکان نخورد.` },
+          { n: 3, title: `۳. راه‌اندازی پمپ خنک‌کاری`, trans: `شروع جریان خنک‌کننده`, desc: `موتور پمپ خنک‌کاری روشن می‌شود (پیش از پایین آمدن دریل).` },
+          { n: 4, title: `۴. پایین آمدن دریل`, trans: `رسیدن به لیمیت‌سوئیچ انتهایی`, desc: `دریل حرکت رو به پایین را تا فعال شدن لیمیت‌سوئیچ نقطه انتهایی انجام می‌دهد.` },
+          { n: 5, title: `۵. توقف ۰.۵ ثانیه در انتها`, trans: `سپری شدن زمان ۰.۵ ثانیه`, desc: `برای تمیز شدن کف سوراخ، مته به مدت نیم ثانیه در نقطه انتهایی می‌ماند.` },
+          { n: 6, title: `۶. بازگشت دریل به بالا`, trans: `رسیدن به لیمیت‌سوئیچ اولیه`, desc: `دریل به موقعیت ابتدایی برمی‌گردد تا برخوردی هنگام باز کردن کلمپ رخ ندهد.` },
+          { n: 7, title: `۷. باز شدن کلمپ و توقف موتورها`, trans: `پایان چرخه و بازگشت به ابتدا`, desc: `کلمپ باز شده و موتور دریل همراه با پمپ خنک‌کاری از کار می‌افتند.` }
+        ];
+        const cur = steps[currentLabState.drillStep] || steps[0];
+
+        const cmds = [
+          { cat: `standard`, inst: `N / S / R`, ev: `بدون Event`, desc: `تا فعال بودن Step (N)، یک ماندن (S) یا صفر ماندن (R) آدرس‌های Q,I,M,N.` },
+          { cat: `standard`, inst: `D / L`, ev: `بدون Event`, desc: `D: پس از n ثانیه یک و با خروج صفر؛ L: فوری یک و پس از n ثانیه صفر (زمان T#<const>).` },
+          { cat: `standard`, inst: `CALL`, ev: `بدون Event`, desc: `فراخوانی FC, FB, SFC, SFB؛ همراه با C (مثل CALL C) مشروط به برآورده شدن Interlock.` },
+          { cat: `event`, inst: `N, S, R, CALL, ON, OFF`, ev: `S1 / S0`, desc: `اجرا صرفاً یک‌بار در لحظه ورود به Step (با S1) یا لحظه خروج از Step (با S0).` },
+          { cat: `event`, inst: `N, S, R, ON, OFF, S_ALL`, ev: `V1 / V0 / L0 / A1 / R1`, desc: `اجرا به محض خطای Supervision (V1)، رفع خطا (V0)، وقوع اینترلاک (L0)، تایید پیام (A1) یا Register (R1).` },
+          { cat: `counter`, inst: `C S / C U / C D / C R`, ev: `S1, S0, L1, L0, V1, V0, A1, R1`, desc: `ست با مقدار اولیه، افزایش (U)، کاهش (D) و ریست (R) کانتر C (و حالت مشروط به اینترلاک با پسوند C).` },
+          { cat: `timer`, inst: `TL / TD / TR`, ev: `S1, S0, L1, L0, V1, V0, A1, R1`, desc: `تایمر پالسی (TL)، تاخیر وصل (TD) و ریست تایمر (TR) برای T <time> (و حالت مشروط با پسوند C).` }
+        ];
+        const filteredCmds = currentLabState.graphEventFilter === `all`
+          ? cmds
+          : cmds.filter(c => c.cat === currentLabState.graphEventFilter);
+
+        return `
+          <div class="lab-panel">
+            <h3 class="subhead-title">شبیه‌ساز چرخه دریل برقی و جستجوگر جدول دستورات ۷-۱۴ (فصل ۱۴)</h3>
+            <div class="seq-steps">
+              ${steps.map((s, i) => `
+                <button type="button" class="seq-step-btn ${currentLabState.drillStep === i ? `is-current` : ``}" onclick="setDrillStep(${i})">
+                  Step ${s.n}
+                </button>
+              `).join(``)}
+            </div>
+            <div class="well">
+              <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+                <strong style="color:var(--primary);">${cur.title}</strong>
+                <span class="chip chip-cyan">Transition: ${cur.trans}</span>
+              </div>
+              <p style="margin:0;">${cur.desc}</p>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-top:var(--space-xs);">
+              <span class="field-label">خلاصه دستورات جدول ۷-۱۴ S7-Graph:</span>
+              <div class="filter-row">
+                <button type="button" class="btn ${currentLabState.graphEventFilter === `all` ? `is-active` : ``}" onclick="setGraphCmdFilter('all')">همه</button>
+                <button type="button" class="btn ${currentLabState.graphEventFilter === `standard` ? `is-active` : ``}" onclick="setGraphCmdFilter('standard')">استاندارد</button>
+                <button type="button" class="btn ${currentLabState.graphEventFilter === `event` ? `is-active` : ``}" onclick="setGraphCmdFilter('event')">مبتنی بر Event</button>
+                <button type="button" class="btn ${currentLabState.graphEventFilter === `counter` ? `is-active` : ``}" onclick="setGraphCmdFilter('counter')">کانترها</button>
+                <button type="button" class="btn ${currentLabState.graphEventFilter === `timer` ? `is-active` : ``}" onclick="setGraphCmdFilter('timer')">تایمرها</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>دستور</th><th>Event</th><th>توضیح عملکرد</th></tr>
+                </thead>
+                <tbody>
+                  ${filteredCmds.map(c => `
+                    <tr>
+                      <td><span class="code-inline">${c.inst}</span></td>
+                      <td><span class="code-inline">${c.ev}</span></td>
+                      <td>${c.desc}</td>
+                    </tr>
+                  `).join(``)}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      if (lesson.labType === `swr_flow`) {
+        const isMaster = currentLabState.swrMode === `master`;
+        return `
+          <div class="lab-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+              <h3 class="subhead-title">ردیاب اجرای OB1 / OB35 در افزونگی نرم‌افزاری (فصل ۱۵)</h3>
+              <div class="filter-row">
+                <button type="button" class="btn ${isMaster ? `is-active` : ``}" onclick="setSwrMode('master')">وضعیت: CPU اصلی (Master)</button>
+                <button type="button" class="btn ${!isMaster ? `is-active` : ``}" onclick="setSwrMode('standby')">وضعیت: CPU پشتیبان (Standby)</button>
+              </div>
+            </div>
+            <div class="lesson-blocks-grid">
+              <div class="well">
+                <span class="chip chip-cyan">گام ۱: ابتدای OB1/OB35</span>
+                <p style="margin:var(--space-xs) 0 0; font-size:0.9rem;">فراخوانی <span class="code-inline">FB101, DB5</span> با <span class="code-inline">CALL_POSITION := TRUE</span> و ثبت وضعیت در <span class="code-inline">DB5.DBX 9.1</span>.</p>
+              </div>
+              <div class="well" style="border-color: ${isMaster ? `var(--tertiary)` : `var(--warning)`};">
+                <span class="chip ${isMaster ? `chip-sage` : `chip-amber`}">گام ۲: منطق پرش SPB M001</span>
+                <p style="margin:var(--space-xs) 0 0; font-size:0.9rem;">
+                  ${isMaster
+                    ? `بیت DB5.DBX 9.1 غیرفعال است -> برنامه کاربردی افزونه (همراه با تایمر/کانترهای IEC) به طور کامل اجرا می‌شود.`
+                    : `بیت DB5.DBX 9.1 فعال است -> دستور SPB M001 از برنامه کاربردی افزونه پرش کرده و فقط FC1 و FC2 ارتباطی اجرا می‌شوند.`}
+                </p>
+              </div>
+              <div class="well">
+                <span class="chip chip-cyan">گام ۳: انتهای OB1/OB35</span>
+                <p style="margin:var(--space-xs) 0 0; font-size:0.9rem;">فراخوانی <span class="code-inline">FB101, DB5</span> با <span class="code-inline">CALL_POSITION := FALSE</span> جهت اعلام پایان پردازش.</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (lesson.labType === `h_system_lab`) {
+        const mode = currentLabState.hMode;
+        const msgMap = {
+          ok: { chip: `chip-sage`, text: `ماژول A در Rack0 (آدرس پایه ۸) سالم است -> خواندن مستقیم از ماژول A و انجام پردازش.` },
+          a_fail: { chip: `chip-amber`, text: `خطای خواندن در ماژول A -> OB1 در تلاش دوم به ماژول B در Rack1 (آدرس پایه ۱۲) مراجعه و مقدار را می‌خواند.` },
+          both_fail: { chip: `chip-error`, text: `هر دو ماژول A و B مشکل دارند -> برنامه برای جلوگیری از خطا با مقدار جایگزین (Substitute Value) کار می‌کند.` }
+        };
+        const curMsg = msgMap[mode] || msgMap.ok;
+        const detectMin = Number(currentLabState.hTestCycle) / 2;
+        const repairMin = Number(currentLabState.hRepairHours) * 60;
+        const mdtHours = ((detectMin + repairMin) / 60).toFixed(2);
+
+        return `
+          <div class="lab-panel">
+            <h3 class="subhead-title">شبیه‌ساز Redundant I/O و محاسبه‌گر MDT در S7-400H (فصل ۱۶)</h3>
+            <div class="filter-row">
+              <button type="button" class="btn ${mode === `ok` ? `is-active` : ``}" onclick="setHMode('ok')">حالت ۱: ماژول A سالم</button>
+              <button type="button" class="btn ${mode === `a_fail` ? `is-active` : ``}" onclick="setHMode('a_fail')">حالت ۲: خطا در ماژول A</button>
+              <button type="button" class="btn ${mode === `both_fail` ? `is-active` : ``}" onclick="setHMode('both_fail')">حالت ۳: خطا در A و B</button>
+            </div>
+            <div class="well">
+              <span class="chip ${curMsg.chip}">نتیجه مسیر خواندن در OB1</span>
+              <p style="margin:var(--space-xs) 0 0;">${curMsg.text}</p>
+            </div>
+
+            <div style="border-top:var(--hairline); padding-top:var(--space-md);">
+              <span class="field-label" style="display:block; margin-bottom:var(--space-sm);">محاسبه MDT (زمان شناسایی = نصف سیکل تست + زمان تعمیر):</span>
+              <div class="calc-controls">
+                <div class="field-group" style="min-width:180px;">
+                  <label class="field-label" for="h-cycle">زمان سیکل تست (دقیقه، پیش‌فرض کتاب ۹۰)</label>
+                  <input id="h-cycle" class="text-input mono-ltr" type="number" min="10" max="360" value="${currentLabState.hTestCycle}" oninput="updateHCalc('cycle', this.value)">
+                </div>
+                <div class="field-group" style="min-width:180px;">
+                  <label class="field-label" for="h-repair">زمان تعمیر (ساعت، معمول کتاب ۴)</label>
+                  <input id="h-repair" class="text-input mono-ltr" type="number" min="1" max="24" value="${currentLabState.hRepairHours}" oninput="updateHCalc('repair', this.value)">
+                </div>
+                <div class="well" style="flex:1; min-width:200px;">
+                  <span class="kpi-label">زمان توقف میانگین (MDT):</span>
+                  <div style="font-size:1.2rem; font-weight:700; color:var(--primary);"><span class="mono-ltr">${mdtHours}</span> ساعت</div>
+                  <span class="muted-text" style="font-size:0.8rem;">(${detectMin} دقیقه شناسایی + ${currentLabState.hRepairHours} ساعت تعمیر)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (lesson.labType === `safety_sim`) {
+        const act = currentLabState.safetyAction;
+        const responses = {
+          idle: { chip: `chip-cyan`, text: `یک سناریوی عملیاتی را انتخاب کنید تا واکنش سیستم S7-400F/FH طبق فصل ۱۷ نمایش داده شود.` },
+          download_f: { chip: `chip-amber`, text: `درخواست رمز عبور و بررسی سطح مجاز دسترسی از کاربر پیش از بارگذاری تغییرات F در CFC یا SIMATIC Manager.` },
+          online_io: { chip: `chip-error`, text: `هشدار بحرانی: تغییر مقادیر I/O بلاک‌های نوع F در حالت Online بلافاصله CPU را متوقف (STOP) می‌کند!` },
+          hold_mode: { chip: `chip-amber`, text: `پس از درخواست مد HOLD (برای Breakpoint در برنامه)، خروج و ادامه کار منحصراً با Cold Restart یا Warm Restart ممکن است.` }
+        };
+        const r = responses[act] || responses.idle;
+        return `
+          <div class="lab-panel">
+            <h3 class="subhead-title">آزمونگر سناریوهای ایمنی S7-400F/FH (فصل ۱۷)</h3>
+            <div class="filter-row">
+              <button type="button" class="btn ${act === `download_f` ? `is-active` : ``}" onclick="setSafetyAction('download_f')">بارگذاری/تغییر برنامه F</button>
+              <button type="button" class="btn ${act === `online_io` ? `is-active` : ``}" onclick="setSafetyAction('online_io')">تغییر I/O بلاک F در Online</button>
+              <button type="button" class="btn ${act === `hold_mode` ? `is-active` : ``}" onclick="setSafetyAction('hold_mode')">درخواست مد HOLD</button>
+            </div>
+            <div class="well">
+              <span class="chip ${r.chip}">واکنش سیستم ایمنی</span>
+              <p style="margin:var(--space-xs) 0 0;">${r.text}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      if (lesson.labType === `s5_s7_wizard`) {
+        const stages = [
+          { title: `مرحله ۱: باز کردن ST.S5D و شناسایی XR.INI (گام‌های ۲ تا ۴)`, desc: `در مبدل، فایل ST.S5D باز شده و فایل XR.INI همراه آن شناسایی می‌شود. جدول نگاشت بلاک‌ها نشان می‌دهد که PB و SB به FC تبدیل می‌شوند.` },
+          { title: `مرحله ۲: اجرای تبدیل اول — 1st Run (گام‌های ۵ تا ۷)`, desc: `مبدل ابتدا S5 Source و سپس STL Source می‌سازد. خروجی شامل یک فایل AWL و دو فایل SEQ به همراه لیست Error/Warning است.` },
+          { title: `مرحله ۳: ورود به پوشه Source (گام ۸)`, desc: `در SIMATIC Manager پروژه جدید ساخته شده و با Insert > External Source فایل AWL به پوشه Source منتقل می‌شود.` },
+          { title: `مرحله ۴: کامپایل — 2nd Run (گام‌های ۹ تا ۱۱)`, desc: `فایل Source در ویرایشگر LAD/STL/FBD باز و Compile می‌شود. با وجود Warningها تبدیل انجام می‌شود ولی هر Error باید با پرش به سطر رفع شود تا بلاک‌ها در Blocks ساخته شوند.` }
+        ];
+        const st = stages[currentLabState.s5Stage] || stages[0];
+        return `
+          <div class="lab-panel">
+            <h3 class="subhead-title">ویزارد تعاملی مراحل تبدیل S5 به S7 (ضمیمه ۸)</h3>
+            <div class="seq-steps">
+              ${stages.map((s, idx) => `
+                <button type="button" class="seq-step-btn ${currentLabState.s5Stage === idx ? `is-current` : ``}" onclick="setS5Stage(${idx})">
+                  فاز ${idx + 1}
+                </button>
+              `).join(``)}
+            </div>
+            <div class="well">
+              <strong style="color:var(--primary); display:block; margin-bottom:var(--space-xs);">${st.title}</strong>
+              <p style="margin:0;">${st.desc}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      return ``;
+    }
+
+    function formatTechTokens(raw) {
+      const escaped = String(raw)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`);
+      return escaped.replace(
+        /\b(S7-(?:SCL|GRAPH|HiGraph|PLCSIM|PDIAG|300|400H?|400F\/FH|400F|400)|OB\d+(?:–OB\d+|\.\.OB\d+|\/\d+)?|FB\s?\d+|FC\s?\d+|DB\s?\d+(?:\.DBX\s?\d+\.\d+)?|SFC\d+|SFB\d+|MW\d+|MD\d+|I\d+\.\d+|Q\d+\.\d+|M\d+\.\d+|ACCU[12](?:-L)?|Ret_Val|Status Word|Rack[01]|CPU\d*(?:IFM|C)?|FFFFH|ED00H|8000\s?Hex|8000H|0\s?H|ST\.S5D|XR\.INI|AWL|SEQ|CALL_POSITION|HALT_SQ|HALT_TM|ZERO_OP|EN_IL|EN_SV|STATUS_U|STATUS_O)\b/g,
+        `<bdi class="code-inline" dir="ltr">$1</bdi>`
+      );
+    }
+
+    // =========================================================================
+    // RENDER ACTIVE LESSON & 5-QUESTION QUIZ
+    // =========================================================================
+    function renderActiveLesson() {
+      const area = document.getElementById(`lesson-content-area`);
+      if (!area) return;
+
+      const lessonIdx = LESSONS.findIndex(l => l.id === appState.activeLessonId);
+      const lesson = LESSONS[lessonIdx] || LESSONS[0];
+      const isDone = appState.completedLessons.includes(lesson.id);
+
+      const prevLesson = lessonIdx > 0 ? LESSONS[lessonIdx - 1] : null;
+      const nextLesson = lessonIdx < LESSONS.length - 1 ? LESSONS[lessonIdx + 1] : null;
+
+      area.innerHTML = `
+        <div class="lesson-header-bar">
+          <div style="display:flex; flex-direction:column; gap:var(--space-xs);">
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs); align-items:center;">
+              <span class="chip chip-cyan">${lesson.chapterRef}</span>
+              <span class="chip">${lesson.levelLabel}</span>
+              <span class="chip ${lesson.sourceStatus.includes(`کامل`) ? `chip-sage` : `chip-amber`}">${lesson.sourceStatus}</span>
+            </div>
+            <h2 class="section-title">${lesson.title}</h2>
+          </div>
+
+          <button type="button" class="btn ${isDone ? `is-active` : `btn-primary`}" onclick="toggleLessonComplete('${lesson.id}')">
+            <span>${isDone ? `تکمیل‌شده (لغو علامت)` : `ثبت تکمیل این درس`}</span>
+          </button>
+        </div>
+
+        <!-- Goal & Summary Grid -->
+        <div class="lesson-blocks-grid">
+          <div class="pedagogical-box box-goal">
+            <h3 class="subhead-title">هدف درس</h3>
+            <p style="margin:0;">${formatTechTokens(lesson.goal)}</p>
+          </div>
+          <div class="pedagogical-box box-example">
+            <h3 class="subhead-title">مثال صنعتی (مستند به کتاب)</h3>
+            <p style="margin:0;">${formatTechTokens(lesson.industrialExample)}</p>
+          </div>
+        </div>
+
+        <!-- Simple Rewritten Explanation -->
+        <div class="pedagogical-box">
+          <h3 class="subhead-title">توضیح ساده و کاربردی</h3>
+          ${lesson.explanation.map(p => `<p style="margin:0;">${formatTechTokens(p)}</p>`).join(``)}
+        </div>
+
+        <!-- Code Blocks (LAD / FBD / STL / SCL / S7-Graph) -->
+        ${lesson.codeBlocks.map(cb => `
+          <div class="code-panel">
+            <div class="code-panel-head">
+              <span class="field-label">${cb.lang}</span>
+              <span class="chip chip-cyan">کد و آدرس‌ها: LTR</span>
+            </div>
+            <pre class="code-pre">${cb.code}</pre>
+          </div>
+        `).join(``)}
+
+        <!-- Interactive Lab if applicable -->
+        ${renderLabMarkup(lesson)}
+
+        <!-- Missing / Cropped Source Declaration -->
+        <div class="notice-box">
+          <strong>محدوده موجود در گزیده منبع برای این درس:</strong>
+          <span style="font-size:0.9rem;">${formatTechTokens(lesson.missingNote)}</span>
+        </div>
+
+        <!-- Common Errors & Summary -->
+        <div class="lesson-blocks-grid">
+          <div class="pedagogical-box box-error">
+            <h3 class="subhead-title">خطاهای رایج و نکات عیب‌یابی</h3>
+            <ul>
+              ${lesson.commonErrors.map(e => `<li>${formatTechTokens(e)}</li>`).join(``)}
+            </ul>
+          </div>
+          <div class="pedagogical-box box-summary">
+            <h3 class="subhead-title">خلاصه درس</h3>
+            <ul>
+              ${lesson.summary.map(s => `<li>${formatTechTokens(s)}</li>`).join(``)}
+            </ul>
+          </div>
+        </div>
+
+        <!-- 5-Question Quiz -->
+        <div id="quiz-anchor" class="quiz-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <div>
+              <h3 class="section-title">آزمون ۵ سؤالی با پاسخ تشریحی</h3>
+              <span class="muted-text" style="font-size:0.88rem;">منبع سؤالات: ${lesson.chapterRef}</span>
+            </div>
+            <button type="button" class="btn btn-ghost" onclick="resetLessonQuiz('${lesson.id}')">پاک کردن پاسخ‌های این فصل</button>
+          </div>
+
+          ${lesson.quiz.map((q, qIdx) => {
+            const key = `${lesson.id}_${qIdx}`;
+            const chosen = appState.quizAnswers[key];
+            const hasAnswered = typeof chosen === `number`;
+            const isCorrect = hasAnswered && chosen === q.answer;
+            return `
+              <div class="quiz-question">
+                <strong>سؤال ${qIdx + 1}: ${formatTechTokens(q.q)}</strong>
+                <div class="quiz-options">
+                  ${q.options.map((opt, optIdx) => {
+                    let cls = ``;
+                    if (hasAnswered) {
+                      if (optIdx === q.answer) cls = `is-correct`;
+                      else if (optIdx === chosen) cls = `is-wrong`;
+                    }
+                    return `
+                      <button type="button" class="quiz-opt-btn ${cls}" onclick="answerQuiz('${lesson.id}', ${qIdx}, ${optIdx})">
+                        ${formatTechTokens(opt)}
+                      </button>
+                    `;
+                  }).join(``)}
+                </div>
+                ${hasAnswered ? `
+                  <div class="quiz-feedback">
+                    <strong>${isCorrect ? `پاسخ صحیح است:` : `پاسخ نادرست بود:`}</strong> ${formatTechTokens(q.explain)}
+                  </div>
+                ` : ``}
+              </div>
+            `;
+          }).join(``)}
+        </div>
+
+        <!-- Prev / Next Lesson Controls -->
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); padding-top:var(--space-md); border-top:var(--hairline);">
+          <button type="button" class="btn" ${prevLesson ? `` : `disabled`} onclick="${prevLesson ? `selectLesson('${prevLesson.id}', true)` : ``}">
+            درس قبلی: ${prevLesson ? prevLesson.title.split(`:`)[0] : `—`}
+          </button>
+          <button type="button" class="btn btn-primary" ${nextLesson ? `` : `disabled`} onclick="${nextLesson ? `selectLesson('${nextLesson.id}', true)` : ``}">
+            درس بعدی: ${nextLesson ? nextLesson.title.split(`:`)[0] : `پایان دوره`}
+          </button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // INTERACTIVE LAB HANDLERS (HOISTED FUNCTIONS)
+    // =========================================================================
+    function setAnalogMode(mode) {
+      currentLabState.analogMode = mode;
+      renderActiveLesson();
+    }
+    function setAnalogPreset(preset) {
+      currentLabState.analogPreset = preset;
+      renderActiveLesson();
+    }
+    function setAluOp(op) {
+      currentLabState.aluOp = op;
+      renderActiveLesson();
+    }
+    function updateAluVal(which, val) {
+      if (which === 1) currentLabState.aluVal1 = Number(val);
+      else currentLabState.aluVal2 = Number(val);
+      renderActiveLesson();
+    }
+    function triggerAluOverflowTest() {
+      currentLabState.aluOp = `+I`;
+      currentLabState.aluVal1 = 31000;
+      currentLabState.aluVal2 = 2589;
+      renderActiveLesson();
+    }
+    function setDrillStep(idx) {
+      currentLabState.drillStep = idx;
+      renderActiveLesson();
+    }
+    function setGraphCmdFilter(cat) {
+      currentLabState.graphEventFilter = cat;
+      renderActiveLesson();
+    }
+    function setSwrMode(mode) {
+      currentLabState.swrMode = mode;
+      renderActiveLesson();
+    }
+    function setHMode(mode) {
+      currentLabState.hMode = mode;
+      renderActiveLesson();
+    }
+    function updateHCalc(field, val) {
+      const n = Number(val);
+      if (field === `cycle`) currentLabState.hTestCycle = n > 0 ? n : 90;
+      else currentLabState.hRepairHours = n >= 0 ? n : 4;
+      renderActiveLesson();
+    }
+    function setSafetyAction(act) {
+      currentLabState.safetyAction = act;
+      renderActiveLesson();
+    }
+    function setS5Stage(idx) {
+      currentLabState.s5Stage = idx;
+      renderActiveLesson();
+    }
+
+    // =========================================================================
+    // QUIZ & RESET HANDLERS
+    // =========================================================================
+    function answerQuiz(lessonId, qIdx, optIdx) {
+      const key = `${lessonId}_${qIdx}`;
+      appState.quizAnswers[key] = optIdx;
+      updateKPIs();
+      renderLearningPath();
+      renderActiveLesson();
+      saveState();
+    }
+
+    function resetLessonQuiz(lessonId) {
+      const lesson = LESSONS.find(l => l.id === lessonId);
+      if (!lesson) return;
+      lesson.quiz.forEach((_, idx) => {
+        delete appState.quizAnswers[`${lessonId}_${idx}`];
+      });
+      updateKPIs();
+      renderLearningPath();
+      renderActiveLesson();
+      saveState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-armed`);
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `برای تایید دوباره کلیک کنید`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `بازنشانی پیشرفت`;
+
+      appState.completedLessons = [];
+      appState.quizAnswers = {};
+      updateKPIs();
+      renderLearningPath();
+      renderSidebar();
+      renderActiveLesson();
+      saveState();
+    }
+
+    // =========================================================================
+    // GLOSSARY & GLOBAL SEARCH
+    // =========================================================================
+    function renderGlossary() {
+      const grid = document.getElementById(`glossary-grid`);
+      const searchEl = document.getElementById(`glossary-search`);
+      const catEl = document.getElementById(`glossary-cat`);
+      if (!grid) return;
+
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const cat = catEl ? catEl.value : `all`;
+
+      const filtered = GLOSSARY.filter(item => {
+        const matchCat = cat === `all` || item.cat === cat;
+        const matchQuery = !query
+          || item.term.toLowerCase().includes(query)
+          || item.desc.toLowerCase().includes(query)
+          || item.ref.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="well" style="grid-column: 1 / -1;">
+            <strong>موردی در واژه‌نامه یافت نشد.</strong>
+            <p class="muted-text" style="margin:var(--space-xs) 0 0;">عبارت جستجو را تغییر دهید یا دسته‌بندی را روی «همه دسته‌ها» بگذارید.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="glossary-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs); flex-wrap:wrap;">
+            <strong class="code-inline" style="font-size:0.95rem;">${item.term}</strong>
+            <span class="chip">${item.ref}</span>
+          </div>
+          <p style="margin:var(--space-xs) 0 0; font-size:0.9rem;">${item.desc}</p>
+        </div>
+      `).join(``);
+    }
+
+    function handleGlobalSearch(rawQuery) {
+      const panel = document.getElementById(`search-results-panel`);
+      if (!panel) return;
+
+      const q = rawQuery.trim().toLowerCase();
+      if (q.length < 2) {
+        panel.style.display = `none`;
+        panel.innerHTML = ``;
+        return;
+      }
+
+      const lessonMatches = LESSONS.filter(l =>
+        l.title.toLowerCase().includes(q)
+        || l.shortSummary.toLowerCase().includes(q)
+        || l.explanation.some(p => p.toLowerCase().includes(q))
+        || l.codeBlocks.some(cb => cb.code.toLowerCase().includes(q))
+      );
+
+      const glossaryMatches = GLOSSARY.filter(g =>
+        g.term.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q)
+      );
+
+      panel.style.display = `block`;
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm); flex-wrap:wrap; gap:var(--space-sm);">
+          <strong>نتایج جستجو برای «${rawQuery.trim()}»: ${lessonMatches.length} درس و ${glossaryMatches.length} واژه</strong>
+          <button type="button" class="btn btn-ghost" onclick="clearGlobalSearch()">بستن نتایج</button>
+        </div>
+        ${(lessonMatches.length === 0 && glossaryMatches.length === 0)
+          ? `<p class="muted-text" style="margin:0;">نتیجه‌ای در متون استخراج‌شده از دو جلد کتاب یافت نشد.</p>`
+          : `
+            <div class="card-grid">
+              ${lessonMatches.map(l => `
+                <button type="button" class="lesson-card-btn" onclick="selectLesson('${l.id}', true)">
+                  <span class="chip chip-cyan">${l.chapterRef}</span>
+                  <strong>${l.title}</strong>
+                  <span class="muted-text" style="font-size:0.85rem;">${l.shortSummary}</span>
+                </button>
+              `).join(``)}
+              ${glossaryMatches.slice(0, 4).map(g => `
+                <div class="glossary-card">
+                  <div style="display:flex; justify-content:space-between; gap:var(--space-xs);">
+                    <strong class="code-inline">${g.term}</strong>
+                    <span class="chip">${g.ref}</span>
+                  </div>
+                  <p style="margin:var(--space-xs) 0 0; font-size:0.86rem;">${g.desc}</p>
+                </div>
+              `).join(``)}
+            </div>
+          `
+        }
+      `;
+    }
+
+    function clearGlobalSearch() {
+      const input = document.getElementById(`global-search`);
+      const panel = document.getElementById(`search-results-panel`);
+      if (input) input.value = ``;
+      if (panel) {
+        panel.style.display = `none`;
+        panel.innerHTML = ``;
+      }
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    async function initApp() {
+      await loadState();
+      setLevelFilter(appState.levelFilter);
+      updateKPIs();
+      renderLearningPath();
+      renderSidebar();
+      renderActiveLesson();
+      renderGlossary();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
